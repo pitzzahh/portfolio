@@ -9,187 +9,201 @@
 
 <script lang="ts">
 	import { personalInfo } from '#lib/data.js';
+	import site from '#lib/site.js';
+
 	let { title, subtitle }: OgCardType = $props();
+
+	// Same split as the hero: last word drops to a right-aligned second line.
+	const words = $derived(title.split(' '));
+	const first = $derived(words.slice(0, -1).join(' '));
+	const last = $derived(words.at(-1) ?? '');
+	const host = site.url.replace(/^https?:\/\//, '');
 </script>
 
+<!-- Satori (OG renderer) is flex-only: every element with several children needs display:flex. -->
 <div class="card" role="img" aria-label="{title} — {subtitle}">
-	<div class="overlay" style="display: flex;"></div>
+	<div class="guide" style="left: 64px;"></div>
+	<div class="guide" style="left: 332px;"></div>
+	<div class="guide" style="left: 600px;"></div>
+	<div class="guide" style="left: 868px;"></div>
+	<div class="guide" style="left: 1136px;"></div>
+	<div class="bar"></div>
+
 	<div class="content">
-		<header class="header">
+		<header class="top">
 			<div class="brand">
-				<img
-					src="https://github.com/pitzzahh.png"
-					width="64"
-					height="64"
-					alt="{personalInfo.name} logo"
-					class="logo"
-				/>
-				<div class="brand-text" role="heading" aria-level="1">
-					<span class="brand-title">Contact 👋</span>
-					<span class="brand-subtitle">{personalInfo.email.replace('mailto:', '')}</span>
-				</div>
+				<span class="mark">PJA</span>
+				<span class="mono dim">/ {personalInfo.handle}</span>
+			</div>
+			<div class="contact" role="heading" aria-level="1">
+				<span class="mono dim">Contact</span>
+				<span class="mono">{personalInfo.email.replace('mailto:', '')}</span>
 			</div>
 		</header>
 
-		<main class="body">
-			<h1>{title}</h1>
-			<p>{subtitle}</p>
-		</main>
+		<h1 class="name">
+			{#if first}<span class="l1">{first} </span>{/if}
+			<span class="l2">{last}<span class="stop">.</span></span>
+		</h1>
+
+		<footer class="bottom">
+			<div class="col">
+				<span class="role">Builds end to end.</span>
+				<p class="sub">{subtitle}</p>
+			</div>
+			<div class="col right">
+				<div class="pill">
+					<span class="dot"></span>
+					<span class="mono">Available for work</span>
+				</div>
+				<span class="mono accent">{host}</span>
+			</div>
+		</footer>
 	</div>
 </div>
 
 <style>
-	/* Explicit tokens used so server-side OG rendering matches the live site */
 	:global(html),
 	:global(body) {
 		margin: 0;
 		padding: 0;
 	}
 
-	/* Site tokens (dark theme defaults from layout.css) */
-	/* --bg:       #0c0c0c
-	   --fg:       #e8e8e8
-	   --fg-muted: #999
-	   --fg-subtle: #b0b0b0
-	*/
-
+	/* Hard-coded Signal dark tokens from layout.css (Satori has no CSS vars or oklch). */
 	.card {
 		position: relative;
-		width: 1200px; /* matches OG image width from server */
-		height: 630px; /* matches OG image height from server */
+		width: 1200px;
+		height: 630px;
 		display: flex;
-		background-color: #0c0c0c; /* site background */
-		background-size: cover;
-		background-position: center;
-		background-repeat: no-repeat;
-
-		/* Use Inter as primary font — Inter is registered/loaded by the OG server (+server.ts) */
-		font-family:
-			Inter,
-			ui-sans-serif,
-			system-ui,
-			-apple-system,
-			'Segoe UI',
-			Roboto,
-			'Helvetica Neue',
-			Arial;
+		background-color: #120f0c;
+		color: #f0ebe1;
+		font-family: Inter;
+		overflow: hidden;
 	}
-
-	.overlay {
+	.guide {
 		position: absolute;
-		inset: 0;
-		/* subtle dark overlay to ensure text contrast similar to the site */
-		background: linear-gradient(120deg, rgba(12, 12, 12, 0.9), rgba(12, 12, 12, 0.15));
+		top: 0;
+		width: 1px;
+		height: 630px;
+		background-color: rgba(240, 235, 225, 0.06);
 	}
-
+	.bar {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 1200px;
+		height: 6px;
+		background-color: #f26b3a;
+	}
 	.content {
 		position: relative;
-		z-index: 1;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
-		gap: 32px;
-		padding: 64px;
-		color: #e8e8e8; /* site fg */
-		box-sizing: border-box;
-		width: 100%;
-		height: 100%;
+		width: 1200px;
+		height: 630px;
+		padding: 52px 64px 54px;
 	}
-
-	.header {
+	.top {
 		display: flex;
-		gap: 24px;
+		justify-content: space-between;
+		align-items: center;
 	}
-
 	.brand {
 		display: flex;
+		align-items: baseline;
+	}
+	.mark {
+		font-size: 30px;
+		font-weight: 800;
+		letter-spacing: -0.04em;
+		margin-right: 12px;
+	}
+	.mono {
+		font-family: 'JetBrains Mono';
+		font-size: 17px;
+		letter-spacing: 0.04em;
+	}
+	.dim {
+		color: #9c958a;
+	}
+	.accent {
+		color: #f26b3a;
+	}
+	.contact {
+		display: flex;
 		align-items: center;
-		gap: 16px;
 	}
-
-	.logo {
-		width: 64px;
-		height: 64px;
-		object-fit: contain;
-	}
-
-	.brand-text {
-		display: flex;
-		flex-direction: column;
-		line-height: 1;
-	}
-
-	.brand-title {
-		font-size: 28px;
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		font-family:
-			Inter,
-			ui-sans-serif,
-			system-ui,
-			-apple-system,
-			'Segoe UI',
-			Roboto,
-			'Helvetica Neue',
-			Arial;
-		color: #e8e8e8;
-	}
-
-	.brand-subtitle {
-		margin-top: 4px;
-		font-size: 12px;
-		letter-spacing: 0.28em;
+	.contact .dim {
 		text-transform: uppercase;
-		color: #999; /* site fg-muted */
-		font-family:
-			Inter,
-			ui-sans-serif,
-			system-ui,
-			-apple-system,
-			'Segoe UI',
-			Roboto,
-			'Helvetica Neue',
-			Arial;
+		margin-right: 14px;
 	}
-
-	.body {
+	.name {
 		display: flex;
 		flex-direction: column;
-		gap: 12px;
+		margin: 0 0 0 -8px;
+		font-size: 150px;
+		font-weight: 800;
+		line-height: 0.86;
+		letter-spacing: -0.06em;
+		text-transform: uppercase;
 	}
-
-	h1 {
-		margin: 0;
-		font-size: 56px;
-		line-height: 1.05;
-		font-weight: 700;
-		font-family:
-			Inter,
-			ui-sans-serif,
-			system-ui,
-			-apple-system,
-			'Segoe UI',
-			Roboto,
-			'Helvetica Neue',
-			Arial;
-		color: #e8e8e8;
-		/* ensure long titles wrap nicely */
-		word-wrap: break-word;
-		max-width: 100%;
+	.l1 {
+		display: flex;
 	}
-
-	p {
-		margin: 0;
-		font-size: 24px;
-		color: #b0b0b0; /* site fg-subtle */
-		max-width: 1000px;
+	.l2 {
+		display: flex;
+		justify-content: flex-end;
 	}
-
-	/* Make sure the component scales reasonably if other sizes are used */
-	@media (max-width: 1200px) {
-		.card {
-			width: 100%;
-			height: auto;
-		}
+	.stop {
+		color: #f26b3a;
+	}
+	.bottom {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+		border-top: 1px solid #3a342d;
+		padding-top: 24px;
+	}
+	.col {
+		display: flex;
+		flex-direction: column;
+	}
+	.right {
+		align-items: flex-end;
+	}
+	.role {
+		font-family: 'Instrument Serif';
+		font-style: italic;
+		font-size: 50px;
+		line-height: 1;
+		letter-spacing: -0.02em;
+	}
+	.sub {
+		margin: 12px 0 0;
+		max-width: 600px;
+		font-size: 20px;
+		line-height: 1.4;
+		color: #9c958a;
+	}
+	.pill {
+		display: flex;
+		align-items: center;
+		border: 1px solid #3a342d;
+		border-radius: 999px;
+		padding: 9px 18px 9px 14px;
+		margin-bottom: 16px;
+	}
+	.pill .mono {
+		font-size: 15px;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+	}
+	.dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 999px;
+		background-color: #f26b3a;
+		margin-right: 10px;
 	}
 </style>

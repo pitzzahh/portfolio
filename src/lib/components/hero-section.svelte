@@ -1,137 +1,159 @@
 <script lang="ts">
 	import { personalInfo } from '#lib/data.js';
-	import { magnetic, reveal } from '#lib/hooks/actions.js';
+	import { magnetic, progress, reveal } from '#lib/hooks/actions.js';
 
-	let heroInner: HTMLElement | undefined = $state();
-
-	function onScroll() {
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-		const y = window.scrollY;
-		const vh = window.innerHeight;
-		if (heroInner && y < vh * 1.2) {
-			heroInner.style.transform = `translate3d(0,${(y * 0.22).toFixed(1)}px,0)`;
-			heroInner.style.opacity = String(Math.max(0, 1 - y / (vh * 0.92)));
-		}
-	}
+	const parts = personalInfo.name.split(' ');
+	const last = parts.pop() ?? '';
+	const first = parts.join(' ');
 </script>
 
-<svelte:window onscroll={onScroll} />
+<section class="hero" id="top" use:progress={'exit'}>
+	<div class="container hero-inner">
+		<div class="toprow">
+			<p class="pill" use:reveal><span class="dot"></span>Available for work · Bicol, PH</p>
+			<p class="meta coords" use:reveal={80}>13.14°N 123.74°E</p>
+		</div>
 
-<section class="section hero" id="top">
-	<div class="container hero-inner" bind:this={heroInner}>
-		<p class="pill" use:reveal><span class="dot"></span>Available for work · Bicol, PH</p>
-		<h1>
-			<span class="mask"><span>{personalInfo.name}</span></span>
-			<span class="mask"><span class="thin">Full-stack developer.</span></span>
+		<h1 aria-label={personalInfo.name}>
+			<span class="mask l1"><span>{first}</span></span>
+			<span class="mask l2"><span>{last}<i class="stop">.</i></span></span>
 		</h1>
+
 		<div class="hero-sub">
-			<div>
-				<p use:reveal={80}>
+			<p class="role" use:reveal={120}>
+				<span class="serif">Full-stack developer.</span>
+			</p>
+			<div class="blurb">
+				<p use:reveal={180}>
 					Since 2020 across Java, modern frontend stacks, and desktop tooling. Security,
 					maintainability, clear APIs, shipped value.
 				</p>
-				<div class="hero-cta" use:reveal={120}>
+				<div class="hero-cta" use:reveal={240}>
 					<a class="btn btn-primary" use:magnetic href="#contact">Start a project</a>
 					<a
 						class="btn btn-secondary"
 						href="https://github.com/pitzzahh"
 						target="_blank"
-						rel="noopener">GitHub ↗</a
+						rel="noopener"
 					>
+						GitHub ↗
+					</a>
 				</div>
 			</div>
-			<div class="meta status" use:reveal={200}>
-				<div>BASED: Legazpi, Bicol · UTC+8</div>
-			</div>
 		</div>
-		<div class="scrollline" use:reveal={280}>
-			<span class="meta">SCROLL</span><span class="track"><i></i></span>
-		</div>
+
+		<div class="scrollcue meta" aria-hidden="true"><span class="track"><i></i></span>Scroll</div>
 	</div>
 </section>
 
 <style>
 	.hero {
+		--p: 0;
 		min-height: 100svh;
 		display: flex;
 		align-items: flex-end;
-		padding: 9rem 0 4.5rem;
+		padding: 7.5rem 0 3.5rem;
 		overflow: clip;
+		position: relative;
 	}
 	.hero-inner {
-		position: relative;
 		width: 100%;
+		/* whole block drifts up and fades as it scrolls away */
+		transform: translate3d(0, calc(var(--p) * 18vh), 0);
+		opacity: calc(1 - var(--p) * 1.3);
+		will-change: transform, opacity;
 	}
-	.mask {
-		overflow: hidden;
-		display: block;
-		padding-bottom: 0.09em;
-		margin-bottom: -0.09em;
+	.toprow {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+	.toprow p {
+		margin: 0;
+	}
+	h1 {
+		font-size: var(--fs-h1);
+		line-height: 0.84;
+		letter-spacing: -0.06em;
+		font-weight: 800;
+		text-transform: uppercase;
+		margin: clamp(28px, 5vw, 56px) 0 clamp(24px, 3vw, 40px);
+		margin-left: -0.05em;
+	}
+	/* the two name lines slide apart on scroll */
+	.l1 > span {
+		translate: calc(var(--p) * -22vw) 0;
+	}
+	.l2 {
+		text-align: right;
+	}
+	.l2 > span {
+		translate: calc(var(--p) * 22vw) 0;
 	}
 	.mask > span {
-		display: block;
-		transform: translateY(115%);
-		animation: rise 1s var(--ease-out) forwards;
+		display: inline-block;
+		transform: translateY(110%) rotate(4deg);
+		transform-origin: 0 100%;
+		animation: rise 1.2s var(--ease-out) forwards;
 	}
-	.mask:nth-child(2) > span {
-		animation-delay: 0.08s;
+	.l2 > span {
+		animation-delay: 0.1s;
+	}
+	.stop {
+		font-style: normal;
+		color: var(--accent);
 	}
 	@keyframes rise {
 		to {
-			transform: translateY(0);
+			transform: none;
 		}
-	}
-	.hero h1 {
-		font-size: var(--fs-h1);
-		line-height: 1.04;
-		letter-spacing: -0.022em;
-		margin: 22px 0 18px;
-		font-weight: 700;
-	}
-	.hero h1 .thin {
-		color: var(--muted);
-		font-weight: 400;
-		font-style: italic;
 	}
 	.hero-sub {
 		display: grid;
-		grid-template-columns: 1.2fr 1fr;
+		grid-template-columns: 1fr 1fr;
 		gap: var(--gap-xl);
 		align-items: end;
-		margin-top: 8px;
+		border-top: 1px solid var(--border);
+		padding-top: 24px;
 	}
-	.hero-sub p {
+	.role {
+		margin: 0;
+		font-size: clamp(28px, 3.6vw, 52px);
+		line-height: 1;
+	}
+	.blurb p {
 		margin: 0;
 		color: var(--muted);
-		font-size: clamp(15px, 1.6vw, 18px);
-		line-height: 1.65;
-		max-width: 52ch;
+		font-size: var(--fs-lead);
+		line-height: 1.6;
+		max-width: 46ch;
 	}
 	.hero-cta {
 		display: flex;
 		gap: var(--gap-sm);
-		margin-top: 30px;
+		margin-top: 26px;
 		flex-wrap: wrap;
 	}
-	.scrollline {
+	.scrollcue {
 		display: flex;
 		align-items: center;
 		gap: 12px;
-		margin-top: 56px;
-		color: var(--muted);
+		margin-top: 48px;
+		text-transform: uppercase;
 	}
-	.scrollline .track {
-		width: 72px;
+	.track {
+		width: 64px;
 		height: 1px;
 		background: var(--border);
 		position: relative;
 		overflow: hidden;
 	}
-	.scrollline .track i {
+	.track i {
 		position: absolute;
 		inset: 0;
 		background: var(--fg);
-		transform-origin: 0 50%;
 		animation: cue 1.8s var(--ease-cue) infinite;
 	}
 	@keyframes cue {
@@ -151,12 +173,19 @@
 			transform-origin: 100% 50%;
 		}
 	}
-	@media (max-width: 920px) {
+	@media (max-width: 820px) {
 		.hero-sub {
 			grid-template-columns: 1fr;
+			gap: var(--gap-md);
+		}
+		.coords {
+			display: none;
+		}
+		.scrollcue {
+			display: none;
 		}
 		.hero {
-			padding-top: 7rem;
+			padding-bottom: 6.5rem; /* clear the bottom dock */
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {

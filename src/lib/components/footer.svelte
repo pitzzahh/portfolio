@@ -11,30 +11,56 @@
 </script>
 
 <footer class="pagefoot">
-	<div class="container row">
-		<span>© {year} {personalInfo.name} · Legazpi, Bicol</span>
-		<span class="meta"><a class="totop" href="#top" onclick={backToTop}>Back to top ↑</a></span>
+	<div class="container">
+		<div class="wordmark" aria-hidden="true">PJA<i>.</i></div>
+		<div class="row">
+			<span>© {year} {personalInfo.name} · Legazpi, Bicol</span>
+			<span class="meta"><a class="totop" href="#top" onclick={backToTop}>Back to top ↑</a></span>
+		</div>
 	</div>
 </footer>
 
 <style>
 	.pagefoot {
-		padding-block: 34px;
-		border-top: 1px solid var(--border);
+		padding: 0 0 34px;
 		color: var(--muted);
 		font-size: 13px;
+		overflow: clip;
 	}
-	.pagefoot .row {
+	.wordmark {
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: clamp(120px, 34vw, 520px);
+		line-height: 0.75;
+		letter-spacing: -0.08em;
+		color: transparent;
+		-webkit-text-stroke: 1px var(--border);
+		margin: 0 0 18px -0.05em;
+		user-select: none;
+	}
+	.wordmark i {
+		font-style: normal;
+		color: var(--accent);
+		-webkit-text-stroke: 0;
+	}
+	.row {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: 12px;
 		flex-wrap: wrap;
+		border-top: 1px solid var(--border);
+		padding-top: 20px;
 	}
 	.totop {
 		transition: color 0.15s ease;
 	}
 	.totop:hover {
 		color: var(--fg);
+	}
+	@media (max-width: 640px) {
+		.pagefoot {
+			padding-bottom: 96px; /* clear the bottom dock */
+		}
 	}
 </style>

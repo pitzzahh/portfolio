@@ -6,75 +6,57 @@ on:
   pull_request:
     branches: ['main', 'develop']
 
+# New pushes to the same branch/PR cancel the run in progress.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
   lint:
     name: 'Lint'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - name: Install pnpm
-        uses: pnpm/action-setup@v6
-      - name: Use Node.js 24.x
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24.x
-          cache: 'pnpm'
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run gen
+      - uses: ./.github/actions/setup
       - run: pnpm run lint
+
   check:
     name: 'Svelte Check'
-    needs: lint
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - name: Install pnpm
-        uses: pnpm/action-setup@v6
-      - name: Use Node.js 24.x
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24.x
-          cache: 'pnpm'
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run gen
+      - uses: ./.github/actions/setup
       - run: pnpm run check
 
   test:
     name: 'Test'
-    needs: check
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - name: Install pnpm
-        uses: pnpm/action-setup@v6
-      - name: Use Node.js 24.x
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24.x
-          cache: 'pnpm'
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run gen
-      - name: Install Playwright browsers
-        # Ensure Playwright downloads required browser binaries on the runner
-        run: pnpm exec playwright install --with-deps
+      - uses: ./.github/actions/setup
+      # vitest only runs chromium (vite.config.ts), so skip firefox/webkit downloads
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
       - run: pnpm run test
 
   build:
-    name: 'Build'
-    needs: test
-    runs-on: ubuntu-latest
+    name: 'Build (Node ${{ matrix.node-version }})'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
     strategy:
+      fail-fast: false
       matrix:
-        node-version: [22.x, '24.x']
+        # every LTS line SvelteKit 3 supports (>=22.17)
+        node-version: ['22.x', '24.x', '26.x']
     steps:
       - uses: actions/checkout@v7
-      - name: Install pnpm
-        uses: pnpm/action-setup@v6
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v6
+      - uses: ./.github/actions/setup
         with:
           node-version: ${{ matrix.node-version }}
-          cache: 'pnpm'
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run gen
       - run: pnpm run build

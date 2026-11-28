@@ -1,4 +1,5 @@
 import { env } from 'cloudflare:workers';
+import { building } from '$app/env';
 
 /**
  * SvelteKit handle hook that adds the Strict-Transport-Security header to all responses.
@@ -7,7 +8,8 @@ import { env } from 'cloudflare:workers';
  */
 export const handle = async ({ event, resolve }) => {
 	try {
-		if (env.RATE_LIMITER) {
+		// v9 adapter throws on `env` access while prerendering
+		if (!building && env.RATE_LIMITER) {
 			const { success } = await env.RATE_LIMITER.limit({
 				key: event.getClientAddress()
 			});

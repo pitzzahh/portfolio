@@ -24,10 +24,14 @@ export const GET: RequestHandler = async ({ params }) => {
 			width: 1200,
 			height: 630,
 			fonts: await resolveFonts([
-				new GoogleFont('Inter', {
+				new GoogleFont('Inter', { weight: 400, name: 'Inter' }),
+				new GoogleFont('Inter', { weight: 800, name: 'Inter' }),
+				new GoogleFont('Instrument Serif', {
 					weight: 400,
-					name: 'Inter'
-				})
+					style: 'italic',
+					name: 'Instrument Serif'
+				}),
+				new GoogleFont('JetBrains Mono', { weight: 400, name: 'JetBrains Mono' })
 			]),
 			headers: {
 				'Cache-Control': 'public, immutable, max-age=31536000'

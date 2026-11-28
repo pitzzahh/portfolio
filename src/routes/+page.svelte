@@ -14,7 +14,7 @@
 	<meta property="og:locale" content={site.locale} />
 	<meta name="description" content={site.description} />
 	<link rel="canonical" href="{site.url}/" />
-	<meta name="theme-color" content="#0d1013" />
+	<meta name="theme-color" content="#100e0c" />
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content={site.title} />
 	<meta property="og:locale" content={site.locale} />

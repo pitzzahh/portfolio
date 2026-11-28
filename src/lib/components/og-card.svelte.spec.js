@@ -31,7 +31,10 @@ describe('OgCard.svelte', () => {
 		await expect.element(img).toBeInTheDocument();
 
 		// Title and subtitle should appear in the rendered output
-		await expect.element(page.getByText(props.title)).toBeInTheDocument();
+		// The title is split across two lines (last word drops right), so match the heading's text.
+		await expect
+			.element(page.getByRole('heading', { name: /My\s+Title/, level: 1 }))
+			.toMatchTextContent(/My\s+Title/);
 		await expect.element(page.getByText(props.subtitle)).toBeInTheDocument();
 
 		// The branded heading (role=heading level=1) is present and should contain the contact label.

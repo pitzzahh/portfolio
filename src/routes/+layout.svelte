@@ -3,10 +3,16 @@
 	import Nav from '#lib/components/nav.svelte';
 	import { initLenis } from '#lib/hooks/controller.svelte.js';
 	import site from '#lib/site.js';
+	import { loadGithub } from '#lib/github.svelte.js';
 
 	let { children } = $props();
 
 	$effect(() => initLenis());
+	// after load settles, so the API calls never compete with first paint
+	$effect(() => {
+		const id = (window.requestIdleCallback ?? setTimeout)(() => loadGithub());
+		return () => (window.cancelIdleCallback ?? clearTimeout)(id);
+	});
 </script>
 
 <svelte:head>

@@ -11,7 +11,6 @@
 	<div class="container hero-inner">
 		<div class="toprow">
 			<p class="pill" use:reveal><span class="dot"></span>Available for work · Bicol, PH</p>
-			<p class="meta coords" use:reveal={80}>13.14°N 123.74°E</p>
 		</div>
 
 		<h1 aria-label={personalInfo.name}>
@@ -177,9 +176,6 @@
 		.hero-sub {
 			grid-template-columns: 1fr;
 			gap: var(--gap-md);
-		}
-		.coords {
-			display: none;
 		}
 		.scrollcue {
 			display: none;

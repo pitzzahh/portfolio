@@ -5,6 +5,7 @@
 	"compatibility_flags": ["nodejs_als", "nodejs_compat"],
 	"workers_dev": true,
 	"preview_urls": true,
+	"previews": {},
 	"ratelimits": [
 		{
 			"name": "RATE_LIMITER",

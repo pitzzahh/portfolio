@@ -8,8 +8,10 @@
 	let { children } = $props();
 
 	$effect(() => initLenis());
+	// after load settles, so the API calls never compete with first paint
 	$effect(() => {
-		loadGithub();
+		const id = (window.requestIdleCallback ?? setTimeout)(() => loadGithub());
+		return () => (window.cancelIdleCallback ?? clearTimeout)(id);
 	});
 </script>
 

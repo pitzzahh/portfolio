@@ -94,8 +94,10 @@ export function marquee(node: HTMLElement, dir: number = 1) {
 	let raf = 0;
 	let lastY = window.scrollY;
 	let push = 0;
+	let half = 0;
+	const ro = new ResizeObserver(() => (half = node.scrollWidth / 2));
+	ro.observe(node);
 	const frame = () => {
-		const half = node.scrollWidth / 2;
 		const dy = window.scrollY - lastY;
 		lastY = window.scrollY;
 		push += (Math.max(-40, Math.min(40, dy)) * 0.35 - push) * 0.12;
@@ -115,6 +117,7 @@ export function marquee(node: HTMLElement, dir: number = 1) {
 	return {
 		destroy() {
 			io.disconnect();
+			ro.disconnect();
 			cancelAnimationFrame(raf);
 		}
 	};

@@ -51,7 +51,12 @@
 		toggleTheme();
 	}
 
+	// scroll fires several times a frame under Lenis; measure once per frame
+	let raf = 0;
+	const onScrollEvent = () => (raf ||= requestAnimationFrame(onScroll));
+
 	function onScroll() {
+		raf = 0;
 		const y = window.scrollY;
 		const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
 		progress = y / max;
@@ -68,7 +73,7 @@
 	}
 </script>
 
-<svelte:window onscroll={onScroll} onkeydown={onKeydown} />
+<svelte:window onscroll={onScrollEvent} onkeydown={onKeydown} />
 
 <div class="progress" aria-hidden="true">
 	<i style:transform={`scaleX(${progress.toFixed(4)})`}></i>

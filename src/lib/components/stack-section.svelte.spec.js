@@ -15,6 +15,7 @@ vi.mock('#lib/data.js', () => {
 });
 
 describe('StackSection component', () => {
+	// Tags also appear in the decorative aria-hidden marquee, hence .first().
 	it('renders the Stack heading and feature groups with tags', async () => {
 		render(Stack);
 
@@ -24,8 +25,8 @@ describe('StackSection component', () => {
 		await expect.element(page.getByText('Frameworks')).toBeInTheDocument();
 		await expect.element(page.getByText('Data & infra')).toBeInTheDocument();
 
-		await expect.element(page.getByText('TypeScript', { exact: true })).toBeInTheDocument();
-		await expect.element(page.getByText('SvelteKit', { exact: true })).toBeInTheDocument();
-		await expect.element(page.getByText('Postgres', { exact: true })).toBeInTheDocument();
+		await expect.element(page.getByText('TypeScript', { exact: true }).first()).toBeInTheDocument();
+		await expect.element(page.getByText('SvelteKit', { exact: true }).first()).toBeInTheDocument();
+		await expect.element(page.getByText('Postgres', { exact: true }).first()).toBeInTheDocument();
 	});
 });

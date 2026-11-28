@@ -65,7 +65,7 @@
 			: `Something failed (${status}). Go to the homepage.`}
 	/>
 	<meta name="robots" content="noindex, nofollow" />
-	<meta name="theme-color" content="#0d1013" />
+	<meta name="theme-color" content="#100e0c" />
 </svelte:head>
 
 <section class="section err" aria-labelledby="err-title">
@@ -86,8 +86,10 @@
 						class="btn btn-primary"
 						use:magnetic
 						href={resolve('/')}
-						data-sveltekit-preload-data="hover">Back to home</a
+						data-sveltekit-preload-data="hover"
 					>
+						Back to home
+					</a>
 					{#if status >= 500}
 						<button class="btn btn-secondary" type="button" onclick={retry}>Reload page</button>
 					{:else}

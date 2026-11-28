@@ -8,10 +8,13 @@
 		{ label: 'Exp', href: '#exp' },
 		{ label: 'About', href: '#about' }
 	];
+	const ids = links.map((l) => l.href.slice(1));
 
 	let progress = $state(0);
 	let active = $state('');
+	let hidden = $state(false);
 	let theme = $state<'light' | 'dark'>('dark');
+	let lastY = 0;
 
 	function go(e: MouseEvent, href: string) {
 		e.preventDefault();
@@ -40,7 +43,6 @@
 		onScroll();
 	});
 
-	const ids = ['work', 'stack', 'exp', 'about'];
 	function onKeydown(e: KeyboardEvent) {
 		if (e.key !== 'd' && e.key !== 'D') return;
 		if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -48,13 +50,19 @@
 		if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
 		toggleTheme();
 	}
+
 	function onScroll() {
+		const y = window.scrollY;
 		const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-		progress = window.scrollY / max;
+		progress = y / max;
+		// Top bar tucks away while reading down, returns on any upward scroll.
+		hidden = y > 160 && y > lastY + 2;
+		if (y < lastY - 2 || y <= 160) hidden = false;
+		lastY = y;
 		let cur = '';
 		for (const id of ids) {
 			const el = document.getElementById(id);
-			if (el && window.scrollY + window.innerHeight * 0.4 >= el.offsetTop) cur = id;
+			if (el && y + window.innerHeight * 0.4 >= el.offsetTop) cur = id;
 		}
 		active = cur;
 	}
@@ -66,51 +74,38 @@
 	<i style:transform={`scaleX(${progress.toFixed(4)})`}></i>
 </div>
 
-<header class="topnav">
+<header class="topnav" class:hidden>
 	<div class="container topnav-inner">
 		<a href="#top" class="logo" onclick={(e) => go(e, '#top')} aria-label="Back to top">
-			P.J.A<small>PITZZAHH</small>
+			<span class="mark">PJA</span><small>/ pitzzahh</small>
 		</a>
-		<nav class="navlinks" aria-label="Sections">
-			{#each links as link (link.href)}
-				<a
-					href={link.href}
-					class:active={active === link.href.slice(1)}
-					onclick={(e) => go(e, link.href)}>{link.label}</a
-				>
-			{/each}
-		</nav>
-		<button
-			class="themebtn"
-			type="button"
-			onclick={toggleTheme}
-			aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-		>
-			<svg
-				class="i-moon"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.6"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></svg
+		<div class="right">
+			<span class="meta clock">LGP · UTC+8</span>
+			<button
+				class="themebtn"
+				type="button"
+				onclick={toggleTheme}
+				aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
 			>
-			<svg
-				class="i-sun"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.6"
-				stroke-linecap="round"
-				aria-hidden="true"
-				><circle cx="12" cy="12" r="4" /><path
-					d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"
-				/></svg
-			>
-		</button>
+				<span class="knob"></span>
+			</button>
+		</div>
 	</div>
 </header>
+
+<!-- Floating dock: centered pill on desktop, thumb-reach bottom bar on phones. -->
+<nav class="dock" aria-label="Sections">
+	{#each links as link (link.href)}
+		<a
+			href={link.href}
+			class:active={active === link.href.slice(1)}
+			aria-current={active === link.href.slice(1) ? 'true' : undefined}
+			onclick={(e) => go(e, link.href)}
+		>
+			{link.label}
+		</a>
+	{/each}
+</nav>
 
 <style>
 	.progress {
@@ -118,103 +113,136 @@
 		inset: 0 0 auto 0;
 		height: 2px;
 		z-index: 60;
+		pointer-events: none;
 	}
 	.progress i {
 		display: block;
 		height: 100%;
-		background: var(--fg);
+		background: var(--accent);
 		transform-origin: 0 50%;
 	}
 	.topnav {
 		position: fixed;
 		inset: 0 0 auto 0;
 		z-index: 50;
-		background: var(--nav-veil);
-		backdrop-filter: blur(14px) saturate(130%);
-		-webkit-backdrop-filter: blur(14px) saturate(130%);
-		border-bottom: 1px solid var(--border);
+		transition: transform 0.5s var(--ease-out);
+	}
+	.topnav.hidden {
+		transform: translateY(-110%);
 	}
 	.topnav-inner {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding-block: 13px;
+		padding-block: 18px;
 	}
 	.logo {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 8px;
+	}
+	.mark {
 		font-family: var(--font-display);
-		font-weight: 700;
-		font-size: 16px;
-		letter-spacing: -0.01em;
+		font-weight: 800;
+		font-size: 19px;
+		letter-spacing: -0.04em;
 	}
 	.logo small {
 		font-family: var(--font-mono);
-		font-weight: 400;
 		color: var(--muted);
 		font-size: 11px;
-		margin-left: 8px;
-		letter-spacing: 0.06em;
+		letter-spacing: 0.04em;
 	}
-	.navlinks {
+	.right {
 		display: flex;
-		gap: 26px;
 		align-items: center;
-	}
-	.navlinks a {
-		font-size: 13px;
-		font-weight: 500;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--muted);
-		position: relative;
-		padding: 4px 0;
-	}
-	.navlinks a:hover {
-		color: var(--fg);
-	}
-	.navlinks a.active {
-		color: var(--fg);
-	}
-	.navlinks a.active::after {
-		content: '';
-		position: absolute;
-		left: 0;
-		right: 0;
-		bottom: -2px;
-		height: 2px;
-		background: var(--accent);
-		border-radius: 2px;
+		gap: 18px;
 	}
 	.themebtn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 36px;
-		height: 36px;
-		background: transparent;
+		position: relative;
+		width: 46px;
+		height: 26px;
+		padding: 0;
+		border-radius: 999px;
 		border: 1px solid var(--border);
-		color: var(--fg);
-		border-radius: var(--radius-pill);
-		transition:
-			border-color 0.15s ease,
-			background 0.15s ease;
+		background: var(--nav-veil);
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+		transition: border-color 0.2s ease;
 	}
 	.themebtn:hover {
 		border-color: var(--fg);
-		background: var(--fg-soft);
 	}
-	.themebtn svg {
-		width: 16px;
-		height: 16px;
+	.knob {
+		position: absolute;
+		top: 3px;
+		left: 3px;
+		width: 18px;
+		height: 18px;
+		border-radius: 50%;
+		background: var(--fg);
+		transition: transform 0.45s var(--ease-out);
 	}
-	:global(html[data-theme='dark']) .i-sun {
-		display: none;
+	/* dark: crescent via inset shadow; light: solid sun shifted right */
+	:global(html[data-theme='dark']) .knob {
+		background: transparent;
+		box-shadow: inset -5px -2px 0 0 var(--fg);
 	}
-	:global(html[data-theme='light']) .i-moon {
-		display: none;
+	:global(html[data-theme='light']) .knob {
+		transform: translateX(20px);
+		background: var(--accent);
 	}
-	@media (max-width: 920px) {
-		.navlinks {
+
+	.dock {
+		position: fixed;
+		z-index: 55;
+		left: 50%;
+		bottom: 22px;
+		transform: translateX(-50%);
+		display: flex;
+		gap: 2px;
+		padding: 5px;
+		border-radius: 999px;
+		background: var(--nav-veil);
+		border: 1px solid var(--border);
+		backdrop-filter: blur(16px) saturate(140%);
+		-webkit-backdrop-filter: blur(16px) saturate(140%);
+		box-shadow: 0 10px 40px -12px rgb(0 0 0 / 0.35);
+	}
+	.dock a {
+		font-family: var(--font-mono);
+		font-size: 12px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted);
+		padding: 9px 16px;
+		border-radius: 999px;
+		transition:
+			color 0.2s ease,
+			background 0.3s var(--ease-out);
+	}
+	.dock a:hover {
+		color: var(--fg);
+	}
+	.dock a.active {
+		color: var(--bg);
+		background: var(--fg);
+	}
+	@media (max-width: 640px) {
+		.clock {
 			display: none;
+		}
+		.dock {
+			left: 12px;
+			right: 12px;
+			bottom: max(12px, env(safe-area-inset-bottom));
+			transform: none;
+			justify-content: space-between;
+		}
+		.dock a {
+			flex: 1;
+			text-align: center;
+			padding: 11px 0;
 		}
 	}
 </style>

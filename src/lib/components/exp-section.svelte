@@ -1,118 +1,167 @@
 <script module lang="ts">
+	const fmt = (d: string) =>
+		new Date(d).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
 	function range(start: string, end?: string | null): string {
-		const s = new Date(start).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
-		const e = end
-			? new Date(end).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })
-			: 'Present';
-		return `${s} to ${e}`;
+		return `${fmt(start)} to ${end ? fmt(end) : 'Present'}`;
 	}
 </script>
 
 <script lang="ts">
 	import { experiences } from '#lib/data.js';
-	import { reveal } from '#lib/hooks/actions.js';
+	import { progress, reveal } from '#lib/hooks/actions.js';
 </script>
 
 <section class="section" id="exp">
 	<div class="container split">
 		<div class="sticky">
-			<p class="eyebrow num" use:reveal>03</p>
-			<div class="big" use:reveal={80}>Four<br /><em>roles.</em></div>
+			<p class="eyebrow num" use:reveal>03 · Experience</p>
+			<div class="big" use:reveal={80}>Four<br /><em class="serif">roles.</em></div>
 			<p class="lead" use:reveal={140}>Part time, apprenticeship, and internships.</p>
 		</div>
-		<ol class="xplist">
-			{#each experiences as exp, i (exp.company + exp.start)}
-				<li class="xp" use:reveal={i * 60}>
-					<h3 class="xp-role">{exp.role}</h3>
-					<p class="xp-co">
-						{#if exp.url}
-							<a href={exp.url} target="_blank" rel="noopener noreferrer">{exp.company}</a>
-						{:else}
-							{exp.company}
-						{/if}
-						· {exp.type}
-					</p>
-					<div class="xp-meta">
-						<span class="meta num">{range(exp.start, exp.end)}</span>
-						{#if exp.location}<span class="meta">{exp.location}</span>{/if}
-					</div>
-					{#if exp.skills?.length}
-						<p class="xp-skills">{exp.skills.join(' · ')}</p>
-					{/if}
-				</li>
-			{/each}
-		</ol>
+		<div class="timeline" use:progress>
+			<span class="rail" aria-hidden="true"><i></i></span>
+			<ol class="xplist">
+				{#each experiences as exp, i (exp.company + exp.start)}
+					<li class="xp" use:reveal={i * 70}>
+						<span class="xnum num">{String(i + 1).padStart(2, '0')}</span>
+						<div class="xbody">
+							<div class="xhead">
+								<h3 class="xp-role">{exp.role}</h3>
+								<span class="meta num when">{range(exp.start, exp.end)}</span>
+							</div>
+							<p class="xp-co">
+								{#if exp.url}
+									<a href={exp.url} target="_blank" rel="noopener noreferrer">{exp.company}</a>
+								{:else}
+									{exp.company}
+								{/if}
+								<span class="type">{exp.type}</span>
+							</p>
+							{#if exp.location}<p class="meta loc">{exp.location}</p>{/if}
+							{#if exp.skills?.length}
+								<p class="xp-skills">{exp.skills.join(' · ')}</p>
+							{/if}
+						</div>
+					</li>
+				{/each}
+			</ol>
+		</div>
 	</div>
 </section>
 
 <style>
 	.split {
 		display: grid;
-		grid-template-columns: 1fr 1.6fr;
+		grid-template-columns: 1fr 1.7fr;
 		gap: var(--gap-xl);
 		align-items: start;
 	}
 	.sticky {
 		position: sticky;
-		top: 110px;
+		top: 120px;
 	}
-	.sticky .big {
+	.big {
 		font-family: var(--font-display);
-		font-size: clamp(58px, 6.6vw, 104px);
-		font-weight: 700;
-		letter-spacing: -0.025em;
-		line-height: 1;
-		margin: 14px 0;
+		font-size: clamp(64px, 9vw, 150px);
+		font-weight: 800;
+		letter-spacing: -0.06em;
+		line-height: 0.86;
+		text-transform: uppercase;
+		margin: 10px 0 22px;
 	}
-	.sticky .big em {
-		font-style: italic;
-		font-weight: 400;
-		color: var(--muted);
+	.big em {
+		color: var(--accent);
+	}
+	.timeline {
+		--p: 1;
+		position: relative;
+		padding-left: 28px;
 	}
 	.xplist {
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
-	.xp {
-		border-top: 1px solid var(--border);
-		padding: 24px 0;
-		transition: opacity 0.25s ease;
+	/* progress rail fills as the list scrolls through */
+	.rail {
+		position: absolute;
+		left: 0;
+		top: 0;
+		bottom: 0;
+		width: 1px;
+		background: var(--border);
 	}
-	.xplist li:last-child {
+	.rail i {
+		position: absolute;
+		inset: 0;
+		background: var(--accent);
+		transform: scaleY(clamp(0, calc(var(--p) * 1.6 - 0.2), 1));
+		transform-origin: 50% 0;
+	}
+	.xp {
+		display: grid;
+		grid-template-columns: 3rem 1fr;
+		gap: 12px;
+		padding: 30px 0;
 		border-bottom: 1px solid var(--border);
 	}
-	.xplist:has(.xp:hover) .xp:not(:hover) {
-		opacity: 0.45;
+	.xp:first-of-type {
+		padding-top: 0;
+	}
+	.xnum {
+		font-size: 12px;
+		color: var(--muted);
+		padding-top: 0.6em;
+	}
+	.xhead {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 8px 20px;
+		flex-wrap: wrap;
 	}
 	.xp-role {
 		margin: 0;
-		font-size: 22px;
-		font-weight: 600;
-		letter-spacing: -0.01em;
+		font-size: clamp(24px, 2.8vw, 38px);
+		font-weight: 800;
+		letter-spacing: -0.04em;
+		line-height: 1.02;
+	}
+	.when {
+		white-space: nowrap;
 	}
 	.xp-co {
-		margin: 6px 0 0;
-		color: var(--muted);
-		font-size: 14.5px;
-	}
-	.xp-co a {
-		border-bottom: 1px solid var(--border);
-	}
-	.xp-co a:hover {
-		color: var(--fg);
-		border-color: var(--fg);
-	}
-	.xp-meta {
+		margin: 10px 0 0;
+		font-size: 15px;
 		display: flex;
 		flex-wrap: wrap;
-		gap: 8px 18px;
-		margin-top: 12px;
+		gap: 6px 12px;
+		align-items: center;
+	}
+	.xp-co a {
+		background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+		transition: background-size 0.4s var(--ease-out);
+	}
+	.xp-co a:hover {
+		background-size: 100% 1px;
+	}
+	.type {
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		padding: 3px 9px;
+		border-radius: 999px;
+		background: var(--accent-soft);
+		color: var(--accent);
+	}
+	.loc {
+		margin: 8px 0 0;
 	}
 	.xp-skills {
 		margin: 12px 0 0;
 		color: var(--muted);
-		font-size: 13.5px;
+		font-size: 13px;
 		font-family: var(--font-mono);
 	}
 	@media (max-width: 920px) {
@@ -121,6 +170,13 @@
 		}
 		.sticky {
 			position: static;
+		}
+		.xp {
+			grid-template-columns: 1fr;
+			gap: 6px;
+		}
+		.xnum {
+			padding-top: 0;
 		}
 	}
 </style>

@@ -1,25 +1,22 @@
 <script lang="ts">
 	import { skills } from '#lib/data.js';
 	import type { Skill } from '#lib/types.js';
-	import { reveal } from '#lib/hooks/actions.js';
+	import { marquee, reveal } from '#lib/hooks/actions.js';
 
 	const groups = [
 		{
 			title: 'Languages',
 			lede: 'TypeScript and Java most days.',
-			kind: 'code' as const,
 			cats: ['language'] as Skill['category'][]
 		},
 		{
 			title: 'Frameworks',
 			lede: 'SvelteKit for web, Tauri for desktop, Spring Boot for services.',
-			kind: 'browser' as const,
 			cats: ['framework'] as Skill['category'][]
 		},
 		{
 			title: 'Data & infra',
 			lede: 'Cloudflare edge and AWS. Drizzle for schema and migrations.',
-			kind: 'database' as const,
 			cats: ['database', 'tool'] as Skill['category'][]
 		}
 	];
@@ -28,53 +25,47 @@
 		...g,
 		tags: skills.filter((s) => g.cats.includes(s.category)).slice(0, 7)
 	}));
+
+	const names = skills.map((s) => s.name);
+	const half = Math.ceil(names.length / 2);
+	const rows = [names.slice(0, half), names.slice(half)];
 </script>
 
-<section class="section" id="stack">
+<section class="section stack" id="stack">
 	<div class="container">
 		<div class="sec-head" use:reveal>
-			<div>
-				<p class="eyebrow num">02</p>
-				<h2 class="h2">Stack</h2>
-			</div>
-			<span class="sec-index num">( 03 )</span>
+			<p class="eyebrow num">02</p>
+			<h2 class="h2">Stack</h2>
+			<span class="sec-index num">( {String(groups.length).padStart(2, '0')} )</span>
 		</div>
-		<div class="grid-3">
+	</div>
+
+	<!-- Decorative: the real list is the groups below. Two copies per row for a seamless loop. -->
+	<div class="marquees" aria-hidden="true">
+		{#each rows as row, r (r)}
+			<div class="mq" class:alt={r === 1}>
+				<div class="mq-track" use:marquee={r === 0 ? 1 : -1}>
+					{#each [0, 1] as copy (copy)}
+						<span class="mq-set">
+							{#each row as name (name)}
+								<span class="mq-item">{name}</span><span class="mq-dot"></span>
+							{/each}
+						</span>
+					{/each}
+				</div>
+			</div>
+		{/each}
+	</div>
+
+	<div class="container">
+		<div class="groups">
 			{#each withTags as g, i (g.title)}
-				<div class="feature" use:reveal={i * 100}>
-					<div class="feature-mark">
-						{#if g.kind === 'code'}
-							<svg
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.6"
-								aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 5l-2 14" /></svg
-							>
-						{:else if g.kind === 'browser'}
-							<svg
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.6"
-								aria-hidden="true"
-								><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M3 9h18M8 21h8" /></svg
-							>
-						{:else}
-							<svg
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.6"
-								aria-hidden="true"
-								><ellipse cx="12" cy="6" rx="8" ry="3" /><path
-									d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"
-								/></svg
-							>
-						{/if}
+				<div class="group" use:reveal={i * 90}>
+					<span class="gnum num">{String(i + 1).padStart(2, '0')}</span>
+					<div>
+						<h3>{g.title}</h3>
+						<p>{g.lede}</p>
 					</div>
-					<h3>{g.title}</h3>
-					<p>{g.lede}</p>
 					<div class="tagrow">
 						{#each g.tags as skill (skill.name)}
 							<span class="tag">{skill.name}</span>
@@ -87,78 +78,133 @@
 </section>
 
 <style>
-	.sec-head {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: var(--gap-md);
-		margin-bottom: 18px;
+	.marquees {
+		display: grid;
+		gap: 6px;
+		margin-bottom: clamp(40px, 6vw, 88px);
+		overflow: hidden;
 	}
-	.sec-index {
-		font-family: var(--font-mono);
-		font-size: 12px;
+	.mq {
+		overflow: hidden;
+		white-space: nowrap;
+		border-block: 1px solid var(--border);
+		padding-block: 10px;
+	}
+	.mq.alt {
+		border-top: 0;
+	}
+	.mq-track {
+		display: inline-flex;
+		will-change: transform;
+	}
+	.mq-set {
+		display: inline-flex;
+		align-items: center;
+	}
+	.mq-item {
+		font-family: var(--font-display);
+		font-size: clamp(40px, 7.5vw, 120px);
+		font-weight: 800;
+		letter-spacing: -0.05em;
+		line-height: 1;
+		text-transform: uppercase;
+		padding-inline: 0.22em;
+	}
+	.alt .mq-item {
+		font-family: var(--font-serif);
+		font-style: italic;
+		font-weight: 400;
+		text-transform: none;
+		letter-spacing: -0.03em;
 		color: var(--muted);
-		letter-spacing: 0.08em;
 	}
-	.grid-3 {
+	.mq-dot {
+		flex: none;
+		width: clamp(10px, 1.3vw, 20px);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: var(--accent);
+		margin-inline: 0.3em;
+	}
+	.alt .mq-dot {
+		background: transparent;
+		border: 2px solid var(--accent);
+	}
+	.groups {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
+	}
+	.group {
+		display: grid;
+		grid-template-columns: 4rem 1fr 1.3fr;
 		gap: var(--gap-lg);
-		margin-top: 34px;
+		align-items: start;
+		padding-block: 28px;
+		border-top: 1px solid var(--border);
 	}
-	.feature {
-		border-top: 1px solid var(--fg);
-		padding-top: 22px;
+	.group:last-child {
+		border-bottom: 1px solid var(--border);
 	}
-	.feature-mark {
-		width: 36px;
-		height: 36px;
-		display: grid;
-		place-items: center;
-		border: 1px solid var(--border);
-		border-radius: 10px;
-		color: var(--fg);
-		margin-bottom: 18px;
+	.gnum {
+		font-size: 12px;
+		color: var(--accent);
+		padding-top: 0.5em;
 	}
-	.feature-mark svg {
-		width: 18px;
-		height: 18px;
+	.group h3 {
+		margin: 0 0 6px;
+		font-size: clamp(24px, 2.6vw, 36px);
+		font-weight: 800;
+		letter-spacing: -0.04em;
+		line-height: 1;
+		text-transform: uppercase;
 	}
-	.feature h3 {
-		margin: 0 0 8px;
-		font-size: 20px;
-		font-weight: 600;
-		letter-spacing: -0.005em;
-	}
-	.feature p {
-		margin: 0 0 14px;
+	.group p {
+		margin: 0;
 		color: var(--muted);
 		font-size: 14.5px;
+		max-width: 36ch;
 	}
 	.tagrow {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 8px;
+		justify-content: flex-end;
 	}
 	.tag {
-		display: inline-flex;
-		align-items: center;
-		padding: 5px 12px;
-		color: var(--muted);
+		padding: 7px 14px;
 		border: 1px solid var(--border);
-		border-radius: var(--radius-pill);
-		font-size: 12.5px;
+		border-radius: 999px;
+		font-size: 13px;
 		transition:
-			color 0.15s,
-			border-color 0.15s;
+			color 0.2s,
+			background 0.2s,
+			border-color 0.2s;
 	}
 	.tag:hover {
-		color: var(--fg);
+		background: var(--fg);
+		color: var(--bg);
 		border-color: var(--fg);
 	}
-	@media (max-width: 920px) {
-		.grid-3 {
+	@media (max-width: 820px) {
+		.group {
 			grid-template-columns: 1fr;
+			gap: 14px;
+		}
+		.gnum {
+			padding-top: 0;
+		}
+		.tagrow {
+			justify-content: flex-start;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.mq {
+			white-space: normal;
+		}
+		.mq-set + .mq-set {
+			display: none;
+		}
+		.mq-set {
+			flex-wrap: wrap;
 		}
 	}
 </style>

@@ -32,6 +32,8 @@ export default defineConfig({
 					throw new Error(message || `Prerender failed for path: ${path}`);
 				}
 			},
+			// inline page CSS (~25 KB total) so first paint needs no extra round trip
+			inlineStyleThreshold: 30_000,
 			csp: {
 				mode: 'auto'
 			}

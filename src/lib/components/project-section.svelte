@@ -32,15 +32,9 @@
 		<ol class="track" bind:this={track}>
 			{#each featured as project, i (project.title)}
 				<li class="card">
-					<a
-						class="card-link"
-						href={project.url}
-						target="_blank"
-						rel="noopener noreferrer"
-						aria-label="View {project.title}"
-					>
+					<a class="card-link" href={project.url} target="_blank" rel="noopener noreferrer">
 						<div class="card-top">
-							<span class="cnum num">{String(i + 1).padStart(2, '0')}</span>
+							<span class="cnum num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
 							<span class="chip num">
 								{(liveStars(project.url) ?? project.stars)
 									? `★ ${liveStars(project.url) ?? project.stars}`

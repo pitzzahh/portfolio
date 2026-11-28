@@ -81,7 +81,12 @@
 
 <header class="topnav" class:hidden>
 	<div class="container topnav-inner">
-		<a href="#top" class="logo" onclick={(e) => go(e, '#top')} aria-label="Back to top">
+		<a
+			href="#top"
+			class="logo"
+			onclick={(e) => go(e, '#top')}
+			aria-label="PJA / pitzzahh, back to top"
+		>
 			<span class="mark">PJA</span><small>/ pitzzahh</small>
 		</a>
 		<div class="right">

@@ -62,9 +62,10 @@
 		margin: 0 0 clamp(48px, 7vw, 110px);
 		max-width: 20ch;
 	}
+	/* floor 0.5 keeps unlit words at 3:1 contrast (large text) in both themes */
 	/* each word lights up in turn as the paragraph crosses the viewport; no --p = fully lit */
 	.manifesto span {
-		opacity: clamp(0.14, calc((var(--p, 1) - 0.18) / 0.36 * var(--n) - var(--i) + 1), 1);
+		opacity: clamp(0.5, calc((var(--p, 1) - 0.18) / 0.36 * var(--n) - var(--i) + 1), 1);
 		transition: opacity 0.15s linear;
 	}
 	.about-grid {

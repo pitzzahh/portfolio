@@ -68,7 +68,7 @@ describe('project-section.svelte', () => {
 		render(ProjectSection);
 
 		for (const proj of mockProjects) {
-			const link = page.getByRole('link', { name: new RegExp(`View ${proj.title}`) });
+			const link = page.getByRole('link', { name: new RegExp(proj.title) });
 			await expect.element(link).toBeInTheDocument();
 			await expect.element(link).toHaveAttribute('href', proj.url);
 

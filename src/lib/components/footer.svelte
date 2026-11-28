@@ -22,7 +22,8 @@
 
 <style>
 	.pagefoot {
-		padding: 0 0 34px;
+		/* the section dock floats at the bottom on every width; keep the last row clear of it */
+		padding: 0 0 calc(100px + env(safe-area-inset-bottom));
 		color: var(--muted);
 		font-size: 13px;
 		overflow: clip;
@@ -57,10 +58,5 @@
 	}
 	.totop:hover {
 		color: var(--fg);
-	}
-	@media (max-width: 640px) {
-		.pagefoot {
-			padding-bottom: 96px; /* clear the bottom dock */
-		}
 	}
 </style>

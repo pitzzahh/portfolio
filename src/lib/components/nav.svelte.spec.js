@@ -31,7 +31,7 @@ describe('Nav.svelte', () => {
 	it('renders wordmark and DS section links', async () => {
 		render(Nav);
 
-		await expect.element(page.getByLabelText('Back to top')).toBeInTheDocument();
+		await expect.element(page.getByLabelText(/back to top/i)).toBeInTheDocument();
 		await expect.element(page.getByText('Work', { exact: true })).toBeInTheDocument();
 		await expect.element(page.getByText('Stack', { exact: true })).toBeInTheDocument();
 		await expect.element(page.getByText('Exp', { exact: true })).toBeInTheDocument();
@@ -63,7 +63,7 @@ describe('Nav.svelte', () => {
 	it('calls scrollTo with DS offset when the wordmark is clicked', async () => {
 		render(Nav);
 
-		await page.getByLabelText('Back to top').click();
+		await page.getByLabelText(/back to top/i).click();
 
 		expect(scrollToMock).toHaveBeenCalledWith('#top', { offset: -70, duration: 1.6 });
 	});

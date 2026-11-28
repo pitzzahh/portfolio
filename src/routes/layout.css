@@ -7,7 +7,7 @@
 	--fg: oklch(17% 0.01 60);
 	--muted: oklch(48% 0.012 60);
 	--border: oklch(87% 0.01 80);
-	--accent: oklch(61% 0.215 36);
+	--accent: oklch(54% 0.2 36); /* ≥4.5:1 for button ink and small accent text on paper */
 	--accent-ink: oklch(99% 0.004 85);
 
 	--accent-soft: color-mix(in oklch, var(--accent) 13%, transparent);

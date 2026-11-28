@@ -3,10 +3,14 @@
 	import Nav from '#lib/components/nav.svelte';
 	import { initLenis } from '#lib/hooks/controller.svelte.js';
 	import site from '#lib/site.js';
+	import { loadGithub } from '#lib/github.svelte.js';
 
 	let { children } = $props();
 
 	$effect(() => initLenis());
+	$effect(() => {
+		loadGithub();
+	});
 </script>
 
 <svelte:head>

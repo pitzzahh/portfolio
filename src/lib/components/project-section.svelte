@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { projects } from '#lib/data.js';
 	import { progress, reveal } from '#lib/hooks/actions.js';
+	import { liveStars } from '#lib/github.svelte.js';
 
 	// shortcut: featured slice by index; hrms stays out (private repo, no public URL). Move to a `featured` flag if the list churns.
 	const featured = [0, 7, 10, 1, 3, 8].map((i) => projects[i]).filter(Boolean);
@@ -41,7 +42,9 @@
 						<div class="card-top">
 							<span class="cnum num">{String(i + 1).padStart(2, '0')}</span>
 							<span class="chip num">
-								{project.stars ? `★ ${project.stars}` : project.language}
+								{(liveStars(project.url) ?? project.stars)
+									? `★ ${liveStars(project.url) ?? project.stars}`
+									: project.language}
 							</span>
 						</div>
 						<h3 class="ctitle">{project.title}</h3>

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { experiences, personalInfo } from '#lib/data.js';
 	import { progress, reveal } from '#lib/hooks/actions.js';
+	import { gh } from '#lib/github.svelte.js';
 
 	const years = new Date().getFullYear() - 2020;
 	const statement =
@@ -34,7 +35,9 @@
 			</div>
 			<div class="stats">
 				<div class="stat" use:reveal={120}>
-					<b class="num">98<span class="u">+</span></b><span> public repos on GitHub </span>
+					<b class="num">{gh.repos ?? 98}<span class="u">{gh.repos ? '' : '+'}</span></b><span>
+						public repos on GitHub
+					</span>
 				</div>
 				<div class="stat" use:reveal={180}>
 					<b class="num">{years}<span class="u">yrs</span></b><span>building since 2020</span>

@@ -11,7 +11,7 @@ export const personalInfo = {
 export const projects: Project[] = [
 	{
 		title: 'powertrackr',
-		description: 'Log electricity usage, log the payments, and let the app reconcile the two.',
+		description: 'Track and reconcile electricity usage and payments.',
 		tech: [
 			'SvelteKit',
 			'TypeScript',
@@ -28,7 +28,7 @@ export const projects: Project[] = [
 	{
 		title: 'hics',
 		description:
-			'Golf handicap management built on WHS 2024: players, courses, admins, and handicap index calculations. SvelteKit on Cloudflare Workers, in front of a Spring Boot API.',
+			'Full-featured golf handicap management system following WHS 2024. Manages players, courses, admins, and handicap index computations. A SvelteKit application running on Cloudflare Workers, backed by a Spring Boot API.',
 		tech: ['SvelteKit', 'TypeScript', 'Cloudflare Workers', 'TailwindCSS', 'shadcn-svelte'],
 		url: 'https://golf-hics.hsjtechnologies.com',
 		stars: 0,
@@ -37,7 +37,7 @@ export const projects: Project[] = [
 	{
 		title: 'hrms',
 		description:
-			'Our capstone: an internal human capital system for an HR team. Employees, employment history, and HR paperwork that half-writes itself as PDFs.',
+			'Our capstone project developed as an internal Human Capital Management System for the HR team of an organization to manage employees, employment history and semi-automate PDF generation of HR-related documents.',
 		tech: ['SvelteKit', 'TypeScript', 'Drizzle ORM', 'PostgreSQL', 'TailwindCSS', 'shadcn-svelte'],
 		url: 'https://github.com/pitzzahh/hrms',
 		stars: 2,
@@ -45,8 +45,7 @@ export const projects: Project[] = [
 	},
 	{
 		title: 'hris',
-		description:
-			'Human resources management in plain Java, built with Maven as the final project for Java NC III.',
+		description: 'A Java-based application for managing human resources, built with Maven.',
 		tech: ['Java', 'Maven', 'MySQL', 'Lombok', 'JUnit', 'Mockito'],
 		url: 'https://github.com/pitzzahh/hris',
 		stars: 5,
@@ -55,7 +54,7 @@ export const projects: Project[] = [
 	{
 		title: 'Mayon Golf Course',
 		description:
-			'Part-time front-end work on the public site: layouts, content integration, and pages that load faster and behave on every screen.',
+			'Part-time front-end work on the public site: implemented layouts, integrated content, and improved performance and cross-device behavior.',
 		tech: ['SvelteKit', 'TypeScript', 'TailwindCSS'],
 		url: 'https://mayongolfcourse.com',
 		stars: 0,
@@ -63,7 +62,7 @@ export const projects: Project[] = [
 	},
 	{
 		title: 'SparkPoint',
-		description: 'Front-end and UX for the public marketing site and its landing pages.',
+		description: 'Front-end/UX work on the public marketing site and landing pages.',
 		tech: ['NextJS', 'TailwindCSS'],
 		url: 'https://sparkpoint.io',
 		stars: 0,
@@ -71,7 +70,7 @@ export const projects: Project[] = [
 	},
 	{
 		title: 'IgniteTax AI',
-		description: 'Front-end build and UI implementation for the product marketing site.',
+		description: 'Front-end development and UI implementation for the product marketing site.',
 		tech: ['NextJS', 'TailwindCSS'],
 		url: 'https://www.ignitetax.ai',
 		stars: 0,
@@ -80,7 +79,7 @@ export const projects: Project[] = [
 	{
 		title: 'heda',
 		description:
-			'Load schedules, voltage drop, and short-circuit calculations for electrical design work.',
+			'Desktop app for electrical load schedules, voltage drop and short circuit calculations, sized to the Philippine Electrical Code (PEC 2017). Model panels as a tree and export schedules to Excel.',
 		tech: ['SvelteKit', 'TypeScript', 'Tauri', 'shadcn-svelte'],
 		url: 'https://github.com/pitzzahh/heda',
 		stars: 6,
@@ -89,7 +88,8 @@ export const projects: Project[] = [
 
 	{
 		title: 'evently',
-		description: 'Event attendance with QR check-in at the door and reports afterwards.',
+		description:
+			'An event attendance management system that helps organize events and track participant attendance. It offers QR code scanning, attendance tracking, and reporting features.',
 		tech: ['SvelteKit', 'TypeScript', 'Tauri', 'TailwindCSS', 'shadcn-svelte'],
 		url: 'https://github.com/pitzzahh/evently',
 		stars: 1,
@@ -97,7 +97,8 @@ export const projects: Project[] = [
 	},
 	{
 		title: 'signaldb-adapter-tauri',
-		description: 'Persist SignalDB collections inside Tauri apps, encryption included.',
+		description:
+			'Filesystem storage adapter for SignalDB in Tauri v2 apps. One file per collection, optional AES-256-GCM encryption, zero runtime dependencies.',
 		tech: ['TypeScript', 'Tauri', 'SignalDB'],
 		url: 'https://github.com/pitzzahh/signaldb-adapter-tauri',
 		stars: 2,
@@ -105,7 +106,8 @@ export const projects: Project[] = [
 	},
 	{
 		title: 'lrnr',
-		description: 'A learning management system API on Hono and Bun. Quick, and typed end to end.',
+		description:
+			'A Learning Management System API built with Hono, Bun, and OpenAPI documentation. Fast, type-safe, and developer-friendly.',
 		tech: ['TypeScript', 'Hono', 'Bun', 'OpenAPI'],
 		url: 'https://github.com/pitzzahh/lrnr',
 		stars: 4,
@@ -114,7 +116,7 @@ export const projects: Project[] = [
 	{
 		title: 'pdf-to-md-api',
 		description:
-			'FastAPI service that turns PDFs into Markdown, JSON, or HTML, with OCR and an optional LLM pass.',
+			'FastAPI service for converting PDFs to Markdown/JSON/HTML using marker library with OCR and optional LLM integration',
 		tech: ['Python', 'FastAPI'],
 		url: 'https://github.com/pitzzahh/pdf-to-md-api',
 		stars: 2,
@@ -122,7 +124,8 @@ export const projects: Project[] = [
 	},
 	{
 		title: 'agora-token-server',
-		description: 'A small Spring Boot REST API that mints Agora RTC tokens.',
+		description:
+			'Spring Boot application that provides a REST API for generating Agora RTC tokens.',
 		tech: ['Java', 'Spring Boot', 'Gradle', 'REST API'],
 		url: 'https://github.com/pitzzahh/agora-token-server',
 		stars: 2,
@@ -131,7 +134,7 @@ export const projects: Project[] = [
 	{
 		title: 'Golf HICS',
 		description:
-			'The Spring Boot API behind Golf HICS: JWT auth with rotating refresh tokens, TOTP MFA, WebAuthn passkeys, rate limiting, and OpenTelemetry tracing.',
+			'Spring Boot REST API that powers the Golf HICS app. JWT auth with rotated refresh tokens, TOTP MFA, WebAuthn passkeys, rate limiting, and OpenTelemetry instrumentation.',
 		tech: ['Java', 'Spring Boot', 'Maven', 'PostgreSQL', 'Flyway', 'JWT', 'Spring Security'],
 		url: 'https://github.com/pitzzahh/golf-hics-backend',
 		stars: 0,

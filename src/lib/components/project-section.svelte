@@ -3,6 +3,7 @@
 	import { progress, reveal } from '#lib/hooks/actions.js';
 	import { repoFor, type Repo } from '#lib/github.svelte.js';
 	import { contours, seedOf } from '#lib/contour.js';
+	import { sc } from '#lib/hooks/controller.svelte.js';
 
 	// shortcut: featured slice by index; hrms stays out (private repo, no public URL). Move to a `featured` flag if the list churns.
 	const featured = [0, 7, 10, 1, 3, 8]
@@ -28,6 +29,32 @@
 		ro.observe(track);
 		measure();
 		return () => ro.disconnect();
+	});
+
+	// Settle on the nearest plate when scrolling stops close to one. Proximity only, so it never
+	// fights the scroll; rebuilt whenever the track's overflow (dist) changes.
+	$effect(() => {
+		if (!track || !dist) return;
+		const el = track;
+		const max = dist;
+		let snap: { destroy(): void } | undefined;
+		let gone = false;
+		sc.ready.then(async (lenis) => {
+			const { default: Snap } = await import('lenis/snap');
+			if (gone) return;
+			const top = el.closest('section')!.getBoundingClientRect().top + window.scrollY;
+			const x0 = (el.children[0] as HTMLElement).offsetLeft;
+			const stops = [...el.children].map((c) => Math.min(max, (c as HTMLElement).offsetLeft - x0));
+			// pull only within 30% of a plate's width, so a stop midway between plates is left alone
+			const reach = Math.round((stops[1] ?? max) * 0.3);
+			const s = new Snap(lenis, { type: 'proximity', distanceThreshold: reach, duration: 0.9 });
+			for (const x of new Set(stops)) s.add(Math.round(top + x));
+			snap = s;
+		});
+		return () => {
+			gone = true;
+			snap?.destroy();
+		};
 	});
 </script>
 

@@ -2,6 +2,9 @@ import type Lenis from 'lenis';
 
 class ScrollController {
 	#lenis: Lenis | null = null;
+	#resolveReady!: (lenis: Lenis) => void;
+	/** Resolves once Lenis is running; never resolves under reduced motion. */
+	ready = new Promise<Lenis>((r) => (this.#resolveReady = r));
 	#raf = 0;
 	#anchorHandler = (e: MouseEvent) => {
 		const anchor = (e.target as HTMLElement).closest('a[href^="#"]');
@@ -30,6 +33,7 @@ class ScrollController {
 				touchMultiplier: 1.4
 			});
 			this.#lenis = lenis;
+			this.#resolveReady(lenis);
 			document.addEventListener('click', this.#anchorHandler);
 			const raf = (time: number) => {
 				lenis.raf(time);

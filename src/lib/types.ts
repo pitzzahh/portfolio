@@ -3,6 +3,8 @@ export interface Project {
 	description: string;
 	tech: string[];
 	url: string;
+	/** public GitHub repo name when `url` is not the repo itself */
+	repo?: string;
 	stars?: number;
 	language: string;
 }

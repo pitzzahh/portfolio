@@ -15,11 +15,12 @@ vi.mock('#lib/data.js', () => {
 });
 
 describe('StackSection component', () => {
-	// Tags also appear in the decorative aria-hidden marquee, hence .first().
 	it('renders the Stack heading and feature groups with tags', async () => {
 		render(Stack);
 
-		await expect.element(page.getByRole('heading', { level: 2 })).toHaveTextContent('Stack');
+		await expect
+			.element(page.getByRole('heading', { level: 2 }))
+			.toHaveTextContent("What it's made of");
 
 		await expect.element(page.getByText('Languages')).toBeInTheDocument();
 		await expect.element(page.getByText('Frameworks')).toBeInTheDocument();

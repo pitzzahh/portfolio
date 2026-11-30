@@ -10,17 +10,24 @@
 </script>
 
 <section class="section contact" id="contact" use:progress>
+	<!-- Mayon's cone, traced as you arrive at the summit. -->
+	<svg class="ridge" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true">
+		<path pathLength="1" d="M0 214C260 208 400 150 470 40Q500 24 530 40C600 150 740 208 1000 214" />
+	</svg>
 	<div class="container">
-		<p class="eyebrow num" use:reveal>05 · Contact</p>
+		<p class="label top" use:reveal>
+			<span><b>05</b> · Summit</span><span class="num">2463 m</span>
+		</p>
 		<h2 class="huge">
-			<span class="row r1">Get in</span>
-			<span class="row r2"><span class="serif">touch</span></span>
+			<span class="row r1">Say</span>
+			<span class="row r2"><em>hello</em></span>
 		</h2>
 
 		<div class="cta-grid">
 			<div>
 				<p class="lead" use:reveal={80}>
-					Have a project in mind or just want to say hi? I'm always open to a conversation.
+					You made it to the top. If something on the way up sparked an idea, a project, a role, or
+					just a question, my inbox is open.
 				</p>
 				<div class="mail" use:reveal={140}>
 					<a class="btn btn-primary" use:magnetic href="mailto:{personalInfo.email}">
@@ -46,13 +53,32 @@
 		--p: 0.5;
 		overflow: clip;
 	}
+	.ridge {
+		position: absolute;
+		z-index: -1;
+		left: 0;
+		top: clamp(40px, 8vw, 120px);
+		width: 100%;
+		height: clamp(140px, 26vw, 380px);
+		fill: none;
+		stroke: var(--accent);
+		stroke-width: 1.5;
+		stroke-dasharray: 1;
+		/* drawn by the time the section is half on screen */
+		stroke-dashoffset: clamp(0, calc(1 - var(--p) * 2.2), 1);
+	}
+	.ridge path {
+		vector-effect: non-scaling-stroke;
+	}
+	.top {
+		display: flex;
+		justify-content: space-between;
+	}
 	.huge {
-		font-size: clamp(64px, 17vw, 290px);
-		font-weight: 800;
-		line-height: 0.82;
-		letter-spacing: -0.065em;
-		text-transform: uppercase;
-		margin: 0 0 clamp(36px, 5vw, 72px) -0.05em;
+		font-size: clamp(96px, 22vw, 380px);
+		line-height: 0.78;
+		letter-spacing: -0.045em;
+		margin: clamp(24px, 4vw, 48px) 0 clamp(36px, 5vw, 72px) -0.04em;
 	}
 	/* rows converge from opposite sides as the section scrolls in */
 	.row {
@@ -99,11 +125,10 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: baseline;
-		padding: 14px 2px;
+		padding: 12px 2px;
 		font-family: var(--font-display);
-		font-size: clamp(22px, 2.6vw, 34px);
-		font-weight: 800;
-		letter-spacing: -0.04em;
+		font-size: clamp(30px, 3.2vw, 46px);
+		letter-spacing: -0.02em;
 		transition:
 			padding 0.4s var(--ease-out),
 			color 0.2s;
@@ -111,9 +136,11 @@
 	.cta-links a:hover {
 		padding-left: 14px;
 		color: var(--accent);
+		font-style: italic;
 	}
 	.cta-links a span {
-		font-weight: 400;
+		font-family: var(--font-body);
+		font-size: 0.6em;
 		transition: transform 0.4s var(--ease-out);
 	}
 	.cta-links a:hover span {
@@ -122,6 +149,11 @@
 	@media (max-width: 820px) {
 		.cta-grid {
 			grid-template-columns: 1fr;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.ridge {
+			stroke-dashoffset: 0;
 		}
 	}
 </style>

@@ -60,8 +60,8 @@ describe('project-section.svelte', () => {
 
 		await expect
 			.element(page.getByRole('heading', { level: 2 }))
-			.toHaveTextContent('Selected work');
-		await expect.element(page.getByText('( 02 )')).toBeInTheDocument();
+			.toHaveTextContent('Ground covered');
+		await expect.element(page.getByText('2 plates')).toBeInTheDocument();
 	});
 
 	it('renders each project with title, description, tech and correct link', async () => {

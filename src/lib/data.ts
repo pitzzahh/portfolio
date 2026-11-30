@@ -21,6 +21,7 @@ export const projects: Project[] = [
 			'shadcn-svelte'
 		],
 		url: 'https://powertrackr.peterjohnarao.com',
+		repo: 'powertrackr',
 		stars: 0,
 		language: 'TypeScript'
 	},
@@ -44,8 +45,7 @@ export const projects: Project[] = [
 	},
 	{
 		title: 'hris',
-		description:
-			'A Java-based application for managing human resources, built with Maven for the Java NCIII final project.',
+		description: 'A Java-based application for managing human resources, built with Maven.',
 		tech: ['Java', 'Maven', 'MySQL', 'Lombok', 'JUnit', 'Mockito'],
 		url: 'https://github.com/pitzzahh/hris',
 		stars: 5,
@@ -79,7 +79,7 @@ export const projects: Project[] = [
 	{
 		title: 'heda',
 		description:
-			'Load scheduling, voltage drop analysis, and short circuit calculations for electrical tasks.',
+			'Desktop app for electrical load schedules, voltage drop and short circuit calculations, sized to the Philippine Electrical Code (PEC 2017). Model panels as a tree and export schedules to Excel.',
 		tech: ['SvelteKit', 'TypeScript', 'Tauri', 'shadcn-svelte'],
 		url: 'https://github.com/pitzzahh/heda',
 		stars: 6,
@@ -88,7 +88,8 @@ export const projects: Project[] = [
 
 	{
 		title: 'evently',
-		description: 'Event attendance management with QR scanning and reporting.',
+		description:
+			'An event attendance management system that helps organize events and track participant attendance. It offers QR code scanning, attendance tracking, and reporting features.',
 		tech: ['SvelteKit', 'TypeScript', 'Tauri', 'TailwindCSS', 'shadcn-svelte'],
 		url: 'https://github.com/pitzzahh/evently',
 		stars: 1,
@@ -96,7 +97,8 @@ export const projects: Project[] = [
 	},
 	{
 		title: 'signaldb-adapter-tauri',
-		description: 'SignalDB persistence adapter for Tauri apps with encryption support.',
+		description:
+			'Filesystem storage adapter for SignalDB in Tauri v2 apps. One file per collection, optional AES-256-GCM encryption, zero runtime dependencies.',
 		tech: ['TypeScript', 'Tauri', 'SignalDB'],
 		url: 'https://github.com/pitzzahh/signaldb-adapter-tauri',
 		stars: 2,
@@ -104,7 +106,8 @@ export const projects: Project[] = [
 	},
 	{
 		title: 'lrnr',
-		description: 'Learning Management System API. Fast, type-safe, built on Hono and Bun.',
+		description:
+			'A Learning Management System API built with Hono, Bun, and OpenAPI documentation. Fast, type-safe, and developer-friendly.',
 		tech: ['TypeScript', 'Hono', 'Bun', 'OpenAPI'],
 		url: 'https://github.com/pitzzahh/lrnr',
 		stars: 4,
@@ -113,7 +116,7 @@ export const projects: Project[] = [
 	{
 		title: 'pdf-to-md-api',
 		description:
-			'FastAPI service converting PDFs to Markdown, JSON, or HTML with OCR and optional LLM.',
+			'FastAPI service for converting PDFs to Markdown/JSON/HTML using marker library with OCR and optional LLM integration',
 		tech: ['Python', 'FastAPI'],
 		url: 'https://github.com/pitzzahh/pdf-to-md-api',
 		stars: 2,

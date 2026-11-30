@@ -25,7 +25,7 @@ export const GET: RequestHandler = async ({ params }) => {
 			height: 630,
 			fonts: await resolveFonts([
 				new GoogleFont('Inter', { weight: 400, name: 'Inter' }),
-				new GoogleFont('Inter', { weight: 800, name: 'Inter' }),
+				new GoogleFont('Instrument Serif', { weight: 400, name: 'Instrument Serif' }),
 				new GoogleFont('Instrument Serif', {
 					weight: 400,
 					style: 'italic',

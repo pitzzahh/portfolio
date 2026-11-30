@@ -16,16 +16,10 @@ describe('ContactSection.svelte', () => {
 		render(ContactSection);
 
 		// Heading
-		await expect.element(p.getByRole('heading', { level: 2 })).toHaveTextContent('Get in touch');
+		await expect.element(p.getByRole('heading', { level: 2 })).toHaveTextContent('Say hello');
 
 		// CTA paragraph
-		await expect
-			.element(
-				p.getByText(
-					"Have a project in mind or just want to say hi? I'm always open to a conversation."
-				)
-			)
-			.toBeInTheDocument();
+		await expect.element(p.getByText(/You made it to the top\./)).toBeInTheDocument();
 
 		// Email CTA button uses a mailto: link
 		await expect

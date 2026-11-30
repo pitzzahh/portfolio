@@ -1,63 +1,75 @@
 @import 'lenis/dist/lenis.css';
 
-/* "Signal" — warm ink, paper, one hot accent. Grotesk display, serif italic for voice, mono for meta. */
+/* "Contour" — a survey map of the climb. Paper and ink by day, night chart after dark, lava for emphasis.
+   Serif display for the voice, mono caps for map labels, system sans for reading. */
+@font-face {
+	font-family: 'Instrument Serif';
+	src: url('/fonts/instrument-serif.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: optional;
+}
+@font-face {
+	font-family: 'Instrument Serif';
+	src: url('/fonts/instrument-serif-italic.woff2') format('woff2');
+	font-weight: 400;
+	font-style: italic;
+	font-display: optional;
+}
+
 :root {
-	--bg: oklch(97% 0.008 85);
-	--surface: oklch(99% 0.004 85);
-	--fg: oklch(17% 0.01 60);
-	--muted: oklch(48% 0.012 60);
-	--border: oklch(87% 0.01 80);
-	--accent: oklch(54% 0.2 36); /* ≥4.5:1 for button ink and small accent text on paper */
-	--accent-ink: oklch(99% 0.004 85);
+	--bg: oklch(95.8% 0.014 92);
+	--surface: oklch(98.5% 0.008 92);
+	--fg: oklch(22% 0.03 160);
+	--muted: oklch(45% 0.025 160);
+	--border: oklch(85% 0.02 95);
+	--line: oklch(68% 0.06 65);
+	--accent: oklch(53% 0.19 35); /* ≥4.5:1 on paper for small accent text */
+	--accent-ink: oklch(98.5% 0.008 92);
 
 	--accent-soft: color-mix(in oklch, var(--accent) 13%, transparent);
 	--fg-soft: color-mix(in oklch, var(--fg) 6%, transparent);
-	--nav-veil: color-mix(in oklch, var(--bg) 72%, transparent);
-	--btn-primary-hover: color-mix(in oklch, var(--accent) 86%, black);
-	--btn-primary-ink: var(--accent-ink);
+	--veil: color-mix(in oklch, var(--bg) 74%, transparent);
 
-	--font-display:
-		'Helvetica Neue', 'Neue Haas Grotesk Display', 'Arial Nova', 'Inter', 'Segoe UI', Roboto, Arial,
-		sans-serif;
-	--font-serif: 'Iowan Old Style', Charter, 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
-	--font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
-	--font-mono: ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+	--font-display: 'Instrument Serif', 'Iowan Old Style', Charter, Georgia, serif;
+	--font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+	--font-mono: ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
 
-	--fs-h1: clamp(40px, 13.5vw, 230px);
-	--fs-h2: clamp(40px, 7vw, 108px);
-	--fs-h3: 21px;
-	--fs-lead: clamp(16px, 1.5vw, 19px);
+	--fs-h1: clamp(54px, 15vw, 260px);
+	--fs-h2: clamp(52px, 8.4vw, 136px);
+	--fs-lead: clamp(16px, 1.45vw, 19px);
 	--fs-body: 16px;
-	--fs-meta: 12px;
 
-	--gap-xs: 8px;
 	--gap-sm: 12px;
 	--gap-md: 20px;
 	--gap-lg: 32px;
 	--gap-xl: 56px;
-	--gap-2xl: 96px;
 	--container: 1320px;
-	--gutter: clamp(18px, 4vw, 48px);
-
-	--radius: 999px;
-	--radius-lg: 22px;
-	--radius-pill: 999px;
+	--gutter: clamp(18px, 4vw, 56px);
+	--radius-lg: 20px;
 
 	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-	--ease-line: cubic-bezier(0.23, 1, 0.32, 1);
 	--ease-cue: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
+/* Squircle corners where supported: a superellipse needs a bigger radius to read as round. */
+@supports (corner-shape: squircle) {
+	:root {
+		--radius-lg: 44px;
+	}
+}
+
 html[data-theme='dark'] {
-	--bg: oklch(15.5% 0.006 60);
-	--surface: oklch(19.5% 0.008 60);
-	--fg: oklch(94% 0.012 85);
-	--muted: oklch(66% 0.012 70);
-	--border: oklch(29% 0.01 60);
-	--accent: oklch(70% 0.2 38);
-	--accent-ink: oklch(15.5% 0.006 60);
+	--bg: oklch(17% 0.02 195);
+	--surface: oklch(21% 0.022 195);
+	--fg: oklch(94% 0.014 92);
+	--muted: oklch(72% 0.02 170);
+	--border: oklch(32% 0.022 195);
+	--line: oklch(42% 0.045 185);
+	--accent: oklch(72% 0.17 45);
+	--accent-ink: oklch(17% 0.02 195);
 	--accent-soft: color-mix(in oklch, var(--accent) 16%, transparent);
-	--fg-soft: color-mix(in oklch, var(--fg) 7%, transparent);
+	--fg-soft: color-mix(in oklch, var(--fg) 6%, transparent);
 }
 
 *,
@@ -95,28 +107,25 @@ body {
 	transition: background 0.4s ease;
 }
 
-/* Faint column guides: the page sits on a visible grid. */
+/* Survey graticule: a faint square grid, fading toward the edges. */
 body::before {
 	content: '';
 	position: fixed;
 	inset: 0;
 	pointer-events: none;
 	z-index: -1;
-	--col: calc((min(100vw, var(--container)) - var(--gutter) * 2) / 4);
-	background: repeating-linear-gradient(to right, var(--fg-soft) 0 1px, transparent 1px var(--col));
-	background-position-x: calc((100vw - min(100vw, var(--container))) / 2 + var(--gutter));
-	opacity: 0.7;
+	background:
+		repeating-linear-gradient(to right, var(--fg-soft) 0 1px, transparent 1px 120px),
+		repeating-linear-gradient(to bottom, var(--fg-soft) 0 1px, transparent 1px 120px);
+	mask: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 80%);
 }
 
 h1,
 h2,
 h3 {
 	font-family: var(--font-display);
+	font-weight: 400;
 	text-wrap: balance;
-}
-
-p {
-	text-wrap: pretty;
 }
 
 a {
@@ -154,49 +163,45 @@ svg {
 }
 
 .section {
-	padding-block: clamp(88px, 11vw, 170px);
+	padding-block: clamp(96px, 12vw, 180px);
 	position: relative;
 }
 
 .h2 {
 	font-size: var(--fs-h2);
-	line-height: 0.92;
-	letter-spacing: -0.045em;
-	font-weight: 800;
-	text-transform: uppercase;
+	line-height: 0.88;
+	letter-spacing: -0.035em;
 	margin: 0;
 }
 
-.serif {
-	font-family: var(--font-serif);
+.h2 em,
+.it {
+	font-family: var(--font-display);
 	font-style: italic;
-	font-weight: 400;
-	text-transform: none;
-	letter-spacing: -0.02em;
+	color: var(--accent);
 }
 
 .lead {
 	font-size: var(--fs-lead);
 	line-height: 1.6;
 	color: var(--muted);
-	max-width: 52ch;
+	max-width: 50ch;
 	margin: 0;
 }
 
-.eyebrow {
+/* Map label: mono caps, wide tracking. */
+.label {
 	font-family: var(--font-mono);
-	font-size: 12px;
-	letter-spacing: 0.12em;
+	font-size: 11.5px;
+	letter-spacing: 0.16em;
 	text-transform: uppercase;
-	color: var(--accent);
-	margin: 0 0 var(--gap-md);
+	color: var(--muted);
+	margin: 0;
 }
 
-.meta {
-	font-family: var(--font-mono);
-	font-size: var(--fs-meta);
-	letter-spacing: 0.04em;
-	color: var(--muted);
+.label b {
+	color: var(--accent);
+	font-weight: 500;
 }
 
 .num {
@@ -204,27 +209,21 @@ svg {
 	font-variant-numeric: tabular-nums;
 }
 
-/* Section header: index, title, count on one ruled line. */
+/* Section header: label + count on a ruled line, title below. */
 .sec-head {
 	display: grid;
-	grid-template-columns: auto 1fr auto;
+	grid-template-columns: 1fr auto;
 	align-items: end;
-	gap: var(--gap-md);
-	padding-bottom: 18px;
+	gap: 18px var(--gap-md);
+	margin-bottom: clamp(36px, 5vw, 72px);
+}
+
+.sec-head .label {
+	grid-column: 1 / -1;
+	display: flex;
+	justify-content: space-between;
+	padding-bottom: 12px;
 	border-bottom: 1px solid var(--fg);
-	margin-bottom: clamp(32px, 5vw, 64px);
-}
-
-.sec-head .eyebrow {
-	margin: 0 0 0.6em;
-}
-
-.sec-index {
-	font-family: var(--font-mono);
-	font-size: 12px;
-	color: var(--muted);
-	letter-spacing: 0.08em;
-	margin-bottom: 0.6em;
 }
 
 .btn {
@@ -232,15 +231,14 @@ svg {
 	align-items: center;
 	gap: 10px;
 	padding: 14px 24px;
-	border-radius: var(--radius);
+	border-radius: 999px;
 	border: 1px solid transparent;
 	font-size: 15px;
 	font-weight: 600;
-	letter-spacing: -0.005em;
 	transition:
-		background 0.2s ease,
-		border-color 0.2s ease,
-		color 0.2s ease,
+		background 0.25s ease,
+		border-color 0.25s ease,
+		color 0.25s ease,
 		transform 0.25s var(--ease-out);
 }
 
@@ -248,23 +246,17 @@ svg {
 	transform: scale(0.97);
 }
 
-.btn:disabled {
-	opacity: 0.45;
-	cursor: not-allowed;
-}
-
 .btn-primary {
-	background: var(--accent);
-	color: var(--btn-primary-ink);
-	border-color: var(--accent);
+	background: var(--fg);
+	color: var(--bg);
 }
 
 .btn-primary:hover {
-	background: var(--btn-primary-hover);
+	background: var(--accent);
+	color: var(--accent-ink);
 }
 
 .btn-secondary {
-	background: transparent;
 	color: var(--fg);
 	border-color: var(--border);
 }
@@ -274,38 +266,17 @@ svg {
 	background: var(--fg-soft);
 }
 
-.btn-ghost {
-	background: transparent;
-	color: var(--fg);
-	border-color: transparent;
-	padding-inline: 8px;
-}
-
-.btn-ghost:hover {
-	color: var(--accent);
-}
-
-.btn-arrow::after {
-	content: '→';
-	display: inline-block;
-	transition: transform 0.2s ease;
-}
-
-.btn-arrow:hover::after {
-	transform: translateX(4px);
-}
-
 .pill {
 	display: inline-flex;
 	align-items: center;
-	gap: 8px;
+	gap: 10px;
 	padding: 7px 14px 7px 11px;
 	border: 1px solid var(--border);
-	color: var(--fg);
-	border-radius: var(--radius-pill);
+	border-radius: 999px;
+	background: var(--veil);
 	font-family: var(--font-mono);
 	font-size: 11.5px;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.1em;
 	text-transform: uppercase;
 }
 
@@ -314,7 +285,6 @@ svg {
 	height: 7px;
 	border-radius: 50%;
 	background: var(--accent);
-	box-shadow: 0 0 0 0 var(--accent);
 	animation: ping 2.2s ease-out infinite;
 }
 
@@ -332,14 +302,14 @@ svg {
 .mask {
 	overflow: hidden;
 	display: block;
-	padding-bottom: 0.08em;
-	margin-bottom: -0.08em;
+	padding-bottom: 0.12em;
+	margin-bottom: -0.12em;
 }
 
 /* One-shot scroll reveal: action adds .in, --d staggers */
 .rv {
 	opacity: 0;
-	transform: translateY(40px);
+	transform: translateY(36px);
 	transition:
 		opacity 1s var(--ease-out),
 		transform 1.1s var(--ease-out);

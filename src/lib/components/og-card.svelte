@@ -10,6 +10,7 @@
 <script lang="ts">
 	import { personalInfo } from '#lib/data.js';
 	import site from '#lib/site.js';
+	import { contours, seedOf } from '#lib/contour.js';
 
 	let { title, subtitle }: OgCardType = $props();
 
@@ -18,15 +19,17 @@
 	const first = $derived(words.slice(0, -1).join(' '));
 	const last = $derived(words.at(-1) ?? '');
 	const host = site.url.replace(/^https?:\/\//, '');
+	const rings = contours(seedOf('mayon'), 12, 28, 28, 38);
 </script>
 
 <!-- Satori (OG renderer) is flex-only: every element with several children needs display:flex. -->
 <div class="card" role="img" aria-label="{title} — {subtitle}">
-	<div class="guide" style="left: 64px;"></div>
-	<div class="guide" style="left: 332px;"></div>
-	<div class="guide" style="left: 600px;"></div>
-	<div class="guide" style="left: 868px;"></div>
-	<div class="guide" style="left: 1136px;"></div>
+	<svg class="map" width="900" height="900" viewBox="0 0 1000 1000" fill="none">
+		{#each rings as d, i (i)}
+			<path {d} stroke="#21403f" stroke-width={i % 4 === 3 ? 2.4 : 1.3} />
+		{/each}
+		<path d="M500 486l9 15h-18z" fill="#f97c3d" />
+	</svg>
 	<div class="bar"></div>
 
 	<div class="content">
@@ -36,25 +39,25 @@
 				<span class="mono dim">/ {personalInfo.handle}</span>
 			</div>
 			<div class="contact" role="heading" aria-level="1">
-				<span class="mono dim">Contact</span>
+				<span class="mono dim">Say hello</span>
 				<span class="mono">{personalInfo.email.replace('mailto:', '')}</span>
 			</div>
 		</header>
 
 		<h1 class="name">
 			{#if first}<span class="l1">{first} </span>{/if}
-			<span class="l2">{last}<span class="stop">.</span></span>
+			<span class="l2"><span class="it">{last}</span><span class="stop">.</span></span>
 		</h1>
 
 		<footer class="bottom">
 			<div class="col">
-				<span class="role">Builds end to end.</span>
+				<span class="role">From schema to pixel.</span>
 				<p class="sub">{subtitle}</p>
 			</div>
 			<div class="col right">
 				<div class="pill">
 					<span class="dot"></span>
-					<span class="mono">Available for work</span>
+					<span class="mono">Open to new work</span>
 				</div>
 				<span class="mono accent">{host}</span>
 			</div>
@@ -69,23 +72,21 @@
 		padding: 0;
 	}
 
-	/* Hard-coded Signal dark tokens from layout.css (Satori has no CSS vars or oklch). */
+	/* Hard-coded Contour dark tokens from layout.css (Satori has no CSS vars or oklch). */
 	.card {
 		position: relative;
 		width: 1200px;
 		height: 630px;
 		display: flex;
-		background-color: #120f0c;
-		color: #f0ebe1;
+		background-color: #051212;
+		color: #eeebe1;
 		font-family: Inter;
 		overflow: hidden;
 	}
-	.guide {
+	.map {
 		position: absolute;
-		top: 0;
-		width: 1px;
-		height: 630px;
-		background-color: rgba(240, 235, 225, 0.06);
+		left: 520px;
+		top: -170px;
 	}
 	.bar {
 		position: absolute;
@@ -93,7 +94,7 @@
 		left: 0;
 		width: 1200px;
 		height: 6px;
-		background-color: #f26b3a;
+		background-color: #f97c3d;
 	}
 	.content {
 		position: relative;
@@ -114,9 +115,9 @@
 		align-items: baseline;
 	}
 	.mark {
-		font-size: 30px;
-		font-weight: 800;
-		letter-spacing: -0.04em;
+		font-family: 'Instrument Serif';
+		font-size: 36px;
+		letter-spacing: -0.02em;
 		margin-right: 12px;
 	}
 	.mono {
@@ -125,10 +126,10 @@
 		letter-spacing: 0.04em;
 	}
 	.dim {
-		color: #9c958a;
+		color: #99a9a3;
 	}
 	.accent {
-		color: #f26b3a;
+		color: #f97c3d;
 	}
 	.contact {
 		display: flex;
@@ -141,12 +142,12 @@
 	.name {
 		display: flex;
 		flex-direction: column;
-		margin: 0 0 0 -8px;
-		font-size: 150px;
-		font-weight: 800;
-		line-height: 0.86;
-		letter-spacing: -0.06em;
-		text-transform: uppercase;
+		margin: 0 0 0 -6px;
+		font-family: 'Instrument Serif';
+		font-size: 176px;
+		font-weight: 400;
+		line-height: 0.82;
+		letter-spacing: -0.04em;
 	}
 	.l1 {
 		display: flex;
@@ -155,14 +156,17 @@
 		display: flex;
 		justify-content: flex-end;
 	}
+	.it {
+		font-style: italic;
+	}
 	.stop {
-		color: #f26b3a;
+		color: #f97c3d;
 	}
 	.bottom {
 		display: flex;
 		justify-content: space-between;
 		align-items: flex-end;
-		border-top: 1px solid #3a342d;
+		border-top: 1px solid #21403f;
 		padding-top: 24px;
 	}
 	.col {
@@ -184,12 +188,12 @@
 		max-width: 600px;
 		font-size: 20px;
 		line-height: 1.4;
-		color: #9c958a;
+		color: #99a9a3;
 	}
 	.pill {
 		display: flex;
 		align-items: center;
-		border: 1px solid #3a342d;
+		border: 1px solid #21403f;
 		border-radius: 999px;
 		padding: 9px 18px 9px 14px;
 		margin-bottom: 16px;
@@ -203,7 +207,7 @@
 		width: 10px;
 		height: 10px;
 		border-radius: 999px;
-		background-color: #f26b3a;
+		background-color: #f97c3d;
 		margin-right: 10px;
 	}
 </style>

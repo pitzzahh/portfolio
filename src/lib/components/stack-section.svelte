@@ -1,210 +1,232 @@
 <script lang="ts">
 	import { skills } from '#lib/data.js';
 	import type { Skill } from '#lib/types.js';
-	import { marquee, reveal } from '#lib/hooks/actions.js';
+	import { reveal } from '#lib/hooks/actions.js';
 
-	const groups = [
+	const years = new Date().getFullYear() - 2020;
+
+	const layers = [
 		{
+			depth: 'Bedrock',
 			title: 'Languages',
-			lede: 'TypeScript and Java most days.',
+			lede: 'Java taught me structure. TypeScript keeps me honest. C# when the job asks for it.',
 			cats: ['language'] as Skill['category'][]
 		},
 		{
+			depth: 'Framework',
 			title: 'Frameworks',
-			lede: 'SvelteKit for web, Tauri for desktop, Spring Boot for services.',
+			lede: 'SvelteKit for the web, Tauri for the desktop, Spring Boot and Hono behind them.',
 			cats: ['framework'] as Skill['category'][]
 		},
 		{
+			depth: 'Surface',
 			title: 'Data & infra',
-			lede: 'Cloudflare edge and AWS. Drizzle for schema and migrations.',
+			lede: 'Edge-first on Cloudflare, AWS when it calls for it, and whichever ORM suits the language minding the schema.',
 			cats: ['database', 'tool'] as Skill['category'][]
 		}
-	];
-
-	const withTags = groups.map((g) => ({
-		...g,
-		tags: skills.filter((s) => g.cats.includes(s.category)).slice(0, 7)
+	].map((l, i) => ({
+		...l,
+		tags: skills.filter((s) => l.cats.includes(s.category)).slice(0, 10),
+		// a sediment line across the top of each layer, a little rougher the higher it sits
+		wave: Array.from({ length: 61 }, (_, x) => {
+			const y = 20 + Math.sin(x * (0.28 + i * 0.1) + i) * (6 + i * 3);
+			return `${x ? 'L' : 'M'}${x * 20} ${y.toFixed(1)}`;
+		}).join('')
 	}));
-
-	const names = skills.map((s) => s.name);
-	const half = Math.ceil(names.length / 2);
-	const rows = [names.slice(0, half), names.slice(half)];
 </script>
 
 <section class="section stack" id="stack">
 	<div class="container">
 		<div class="sec-head" use:reveal>
-			<p class="eyebrow num">02</p>
-			<h2 class="h2">Stack</h2>
-			<span class="sec-index num">( {String(groups.length).padStart(2, '0')} )</span>
+			<p class="label">
+				<span><b>02</b> · Strata</span><span class="num">{layers.length} layers</span>
+			</p>
+			<h2 class="h2">What it's <em>made of</em></h2>
+			<p class="lead side">
+				Three layers laid down over {years} years. The deeper it sits, the longer I've leaned on it.
+			</p>
 		</div>
-	</div>
 
-	<!-- Decorative: the real list is the groups below. Two copies per row for a seamless loop. -->
-	<div class="marquees" aria-hidden="true">
-		{#each rows as row, r (r)}
-			<div class="mq" class:alt={r === 1}>
-				<div class="mq-track" use:marquee={r === 0 ? 1 : -1}>
-					{#each [0, 1] as copy (copy)}
-						<span class="mq-set">
-							{#each row as name (name)}
-								<span class="mq-item">{name}</span><span class="mq-dot"></span>
+		<ol class="strata">
+			{#each layers as l, i (l.title)}
+				<li class="layer" style:--i={i}>
+					<svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+						<path d={l.wave} />
+					</svg>
+					<span class="ghost" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+					<div class="layer-body">
+						<div>
+							<p class="label num">Layer {String(i + 1).padStart(2, '0')} · {l.depth}</p>
+							<h3>{l.title}</h3>
+							<p class="lede">{l.lede}</p>
+						</div>
+						<ul class="tags">
+							{#each l.tags as skill (skill.name)}
+								<li>{skill.name}</li>
 							{/each}
-						</span>
-					{/each}
-				</div>
-			</div>
-		{/each}
-	</div>
-
-	<div class="container">
-		<div class="groups">
-			{#each withTags as g, i (g.title)}
-				<div class="group" use:reveal={i * 90}>
-					<span class="gnum num">{String(i + 1).padStart(2, '0')}</span>
-					<div>
-						<h3>{g.title}</h3>
-						<p>{g.lede}</p>
+						</ul>
 					</div>
-					<div class="tagrow">
-						{#each g.tags as skill (skill.name)}
-							<span class="tag">{skill.name}</span>
-						{/each}
-					</div>
-				</div>
+				</li>
 			{/each}
-		</div>
+		</ol>
 	</div>
 </section>
 
 <style>
-	.marquees {
-		display: grid;
-		gap: 6px;
-		margin-bottom: clamp(40px, 6vw, 88px);
-		overflow: hidden;
+	.side {
+		max-width: 34ch;
+		font-size: 15px;
 	}
-	.mq {
-		overflow: hidden;
-		white-space: nowrap;
-		border-block: 1px solid var(--border);
-		padding-block: 10px;
-	}
-	.mq.alt {
-		border-top: 0;
-	}
-	.mq-track {
-		display: inline-flex;
-		will-change: transform;
-	}
-	.mq-set {
-		display: inline-flex;
-		align-items: center;
-	}
-	.mq-item {
-		font-family: var(--font-display);
-		font-size: clamp(40px, 7.5vw, 120px);
-		font-weight: 800;
-		letter-spacing: -0.05em;
-		line-height: 1;
-		text-transform: uppercase;
-		padding-inline: 0.22em;
-	}
-	.alt .mq-item {
-		font-family: var(--font-serif);
-		font-style: italic;
-		font-weight: 400;
-		text-transform: none;
-		letter-spacing: -0.03em;
-		color: var(--muted);
-	}
-	.mq-dot {
-		flex: none;
-		width: clamp(10px, 1.3vw, 20px);
-		aspect-ratio: 1;
-		border-radius: 50%;
-		background: var(--accent);
-		margin-inline: 0.3em;
-	}
-	.alt .mq-dot {
-		background: transparent;
-		border: 2px solid var(--accent);
-	}
-	.groups {
-		display: grid;
-	}
-	.group {
-		display: grid;
-		grid-template-columns: 4rem 1fr 1.3fr;
-		gap: var(--gap-lg);
-		align-items: start;
-		padding-block: 28px;
-		border-top: 1px solid var(--border);
-	}
-	.group:last-child {
-		border-bottom: 1px solid var(--border);
-	}
-	.gnum {
-		font-size: 12px;
-		color: var(--accent);
-		padding-top: 0.5em;
-	}
-	.group h3 {
-		margin: 0 0 6px;
-		font-size: clamp(24px, 2.6vw, 36px);
-		font-weight: 800;
-		letter-spacing: -0.04em;
-		line-height: 1;
-		text-transform: uppercase;
-	}
-	.group p {
+	.strata {
+		list-style: none;
 		margin: 0;
-		color: var(--muted);
-		font-size: 14.5px;
-		max-width: 36ch;
+		padding: 0 0 8vh;
+		display: grid;
+		gap: 10vh;
 	}
-	.tagrow {
+	/* Each layer pins a little lower than the last, so they settle on top of each other like sediment. */
+	.layer {
+		position: sticky;
+		top: calc(84px + var(--i) * 64px);
+		border-radius: var(--radius-lg);
+		corner-shape: squircle;
+		overflow: hidden;
+		min-height: min(46svh, 400px);
+		display: flex;
+		flex-direction: column;
+		box-shadow: 0 -18px 40px -24px rgb(0 0 0 / 0.45);
+	}
+	.layer:nth-child(1) {
+		background: var(--fg);
+		color: var(--bg);
+	}
+	.layer:nth-child(2) {
+		background: var(--accent);
+		color: var(--accent-ink);
+	}
+	.layer:nth-child(3) {
+		background: var(--surface);
+		color: var(--fg);
+		border: 1px solid var(--border);
+	}
+	.wave {
+		width: 100%;
+		height: 40px;
+		fill: none;
+		stroke: currentColor;
+		stroke-opacity: 0.4;
+		stroke-width: 1.2;
+	}
+	.wave path {
+		vector-effect: non-scaling-stroke;
+	}
+	/* big outlined layer number, the way a survey sheet labels its strata */
+	.ghost {
+		position: absolute;
+		top: 30px;
+		right: clamp(18px, 3vw, 40px);
+		font-family: var(--font-display);
+		font-style: italic;
+		font-size: clamp(110px, 16vw, 240px);
+		line-height: 0.8;
+		color: transparent;
+		-webkit-text-stroke: 1px currentColor;
+		opacity: 0.35;
+		pointer-events: none;
+	}
+	.layer-body {
+		position: relative;
+		flex: 1;
+		display: grid;
+		grid-template-columns: 1.1fr 1fr;
+		gap: var(--gap-lg) var(--gap-xl);
+		align-items: end;
+		padding: 8px clamp(22px, 3vw, 44px) clamp(26px, 3vw, 44px);
+	}
+	.layer .label {
+		color: inherit;
+		opacity: 0.75;
+	}
+	/* lava layer: faded text drops under 4.5:1, so keep it solid */
+	.layer:nth-child(2) .label,
+	.layer:nth-child(2) .lede {
+		opacity: 1;
+	}
+	h3 {
+		margin: 14px 0 12px;
+		font-size: clamp(52px, 7vw, 112px);
+		line-height: 0.9;
+		letter-spacing: -0.035em;
+	}
+	.lede {
+		margin: 0;
+		max-width: 38ch;
+		font-size: 15px;
+		opacity: 0.82;
+	}
+	.tags {
+		list-style: none;
+		margin: 0;
+		padding: 0;
 		display: flex;
 		flex-wrap: wrap;
 		gap: 8px;
 		justify-content: flex-end;
 	}
-	.tag {
+	.tags li {
 		padding: 7px 14px;
-		border: 1px solid var(--border);
+		border: 1px solid color-mix(in oklch, currentColor 35%, transparent);
 		border-radius: 999px;
 		font-size: 13px;
 		transition:
-			color 0.2s,
 			background 0.2s,
-			border-color 0.2s;
+			color 0.2s;
 	}
-	.tag:hover {
-		background: var(--fg);
+	.layer:nth-child(1) .tags li:hover {
+		color: var(--fg);
+		background: var(--bg);
+	}
+	.layer:nth-child(2) .tags li:hover {
+		color: var(--accent);
+		background: var(--accent-ink);
+	}
+	.layer:nth-child(3) .tags li:hover {
 		color: var(--bg);
-		border-color: var(--fg);
+		background: var(--fg);
 	}
 	@media (max-width: 820px) {
-		.group {
+		.side {
+			grid-column: 1 / -1;
+		}
+		.layer {
+			top: calc(70px + var(--i) * 46px);
+			min-height: 0;
+		}
+		/* big outlined layer number, the way a survey sheet labels its strata */
+		.ghost {
+			position: absolute;
+			top: 30px;
+			right: clamp(18px, 3vw, 40px);
+			font-family: var(--font-display);
+			font-style: italic;
+			font-size: clamp(110px, 16vw, 240px);
+			line-height: 0.8;
+			color: transparent;
+			-webkit-text-stroke: 1px currentColor;
+			opacity: 0.35;
+			pointer-events: none;
+		}
+		.layer-body {
+			position: relative;
 			grid-template-columns: 1fr;
-			gap: 14px;
 		}
-		.gnum {
-			padding-top: 0;
-		}
-		.tagrow {
+		.tags {
 			justify-content: flex-start;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.mq {
-			white-space: normal;
-		}
-		.mq-set + .mq-set {
-			display: none;
-		}
-		.mq-set {
-			flex-wrap: wrap;
+		.layer {
+			position: static;
 		}
 	}
 </style>

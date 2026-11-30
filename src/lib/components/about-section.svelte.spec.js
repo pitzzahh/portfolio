@@ -22,7 +22,9 @@ describe('AboutSection component', () => {
 	});
 
 	it('renders the section title and intro text with the personal name', async () => {
-		await expect.element(page.getByRole('heading', { level: 2 })).toHaveTextContent('About');
+		await expect
+			.element(page.getByRole('heading', { level: 2 }))
+			.toHaveTextContent('Get your bearings');
 
 		await expect.element(page.getByText(/Peter John Arao/)).toBeInTheDocument();
 	});
@@ -31,11 +33,11 @@ describe('AboutSection component', () => {
 		// Stat numerals sit behind the one-shot reveal (opacity 0 until scrolled into
 		// view), so read them straight from the DOM instead of the visibility
 		//-gated browser locators.
-		const numerals = [...document.querySelectorAll('.stat b')].map((el) => el.textContent);
+		const numerals = [...document.querySelectorAll('.stat dd')].map((el) => el.textContent);
 		expect(numerals).toContain('98+');
 		expect(numerals).toContain('04');
 
-		await expect.element(page.getByText('public repos on GitHub')).toBeInTheDocument();
-		await expect.element(page.getByText('roles across product & internships')).toBeInTheDocument();
+		await expect.element(page.getByText('repositories, all in the open')).toBeInTheDocument();
+		await expect.element(page.getByText('roles so far, and counting')).toBeInTheDocument();
 	});
 });

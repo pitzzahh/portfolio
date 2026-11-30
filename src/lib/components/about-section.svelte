@@ -3,18 +3,21 @@
 	import { progress, reveal } from '#lib/hooks/actions.js';
 	import { gh } from '#lib/github.svelte.js';
 
+	// build-time count from +page.server.ts; the client refresh in `gh` wins once loaded
+	let { repoCount = null }: { repoCount?: number | null } = $props();
+	const repos = $derived(gh.repos ?? repoCount);
+
 	const years = new Date().getFullYear() - 2020;
 	const statement =
-		'I build software end to end: typed frontends, sturdy Java services, and desktop tools that ship and keep working.';
+		'I like software that outlives the sprint it shipped in: honest types, boring deploys, and interfaces that stay quiet under your hands.';
 	const words = statement.split(' ');
 </script>
 
 <section class="section" id="about">
 	<div class="container">
 		<div class="sec-head" use:reveal>
-			<p class="eyebrow num">04</p>
-			<h2 class="h2">About</h2>
-			<span class="sec-index num">LEGAZPI · PH</span>
+			<p class="label"><span><b>04</b> · Bearings</span><span>Legazpi · PH</span></p>
+			<h2 class="h2">Get your <em>bearings</em></h2>
 		</div>
 
 		<p class="manifesto" use:progress style:--n={words.length}>
@@ -24,30 +27,33 @@
 		<div class="about-grid">
 			<div class="bio" use:reveal={80}>
 				<p>
-					Hi, I'm <strong>{personalInfo.name}</strong> (<strong>@{personalInfo.handle}</strong>
-					online), based in Legazpi, Bicol.
+					I'm <strong>{personalInfo.name}</strong>, <strong>@{personalInfo.handle}</strong> on most of
+					the internet, working out of Legazpi at the foot of Mayon.
 				</p>
 				<p>
-					Daily stack is <strong>TypeScript + SvelteKit</strong>, strong Java underneath,
-					comfortable across REST APIs and Tauri desktops.
+					Most days it's <strong>TypeScript and SvelteKit</strong> up front,
+					<strong>Java and Spring Boot</strong>
+					underneath, and <strong>Tauri</strong> when the job needs a desktop.
 				</p>
-				<p>I contribute to open source and enjoy production problems end to end.</p>
+				<p>
+					I build in the open on GitHub, and I like a stubborn production bug a little more than I
+					should.
+				</p>
 			</div>
-			<div class="stats">
+			<dl class="stats">
 				<div class="stat" use:reveal={120}>
-					<b class="num">{gh.repos ?? 98}<span class="u">{gh.repos ? '' : '+'}</span></b><span>
-						public repos on GitHub
-					</span>
+					<dt>repositories, all in the open</dt>
+					<dd class="num">{repos ?? 98}<span class="u">{repos ? '' : '+'}</span></dd>
 				</div>
 				<div class="stat" use:reveal={180}>
-					<b class="num">{years}<span class="u">yrs</span></b><span>building since 2020</span>
+					<dt>years writing code, since 2020</dt>
+					<dd class="num">{years}<span class="u">yrs</span></dd>
 				</div>
 				<div class="stat" use:reveal={240}>
-					<b class="num">{String(experiences.length).padStart(2, '0')}</b><span>
-						roles across product & internships
-					</span>
+					<dt>roles so far, and counting</dt>
+					<dd class="num">{String(experiences.length).padStart(2, '0')}</dd>
 				</div>
-			</div>
+			</dl>
 		</div>
 	</div>
 </section>
@@ -55,10 +61,9 @@
 <style>
 	.manifesto {
 		font-family: var(--font-display);
-		font-size: clamp(30px, 4.6vw, 72px);
-		font-weight: 700;
-		line-height: 1.04;
-		letter-spacing: -0.045em;
+		font-size: clamp(36px, 5.2vw, 84px);
+		line-height: 1;
+		letter-spacing: -0.025em;
 		margin: 0 0 clamp(48px, 7vw, 110px);
 		max-width: 20ch;
 	}
@@ -85,7 +90,11 @@
 		color: var(--fg);
 		font-weight: 600;
 	}
+	.stats {
+		margin: 0;
+	}
 	.stat {
+		flex-direction: row-reverse;
 		border-top: 1px solid var(--border);
 		padding: 22px 0;
 		display: flex;
@@ -96,21 +105,21 @@
 	.stat:last-child {
 		border-bottom: 1px solid var(--border);
 	}
-	.stat b {
+	.stat dd {
+		margin: 0;
 		font-family: var(--font-display);
-		font-size: clamp(52px, 6vw, 92px);
-		font-weight: 800;
-		letter-spacing: -0.06em;
-		line-height: 0.9;
+		font-size: clamp(64px, 7vw, 112px);
+		letter-spacing: -0.03em;
+		line-height: 0.85;
 	}
-	.stat b .u {
-		font-size: 0.38em;
+	.stat dd .u {
+		font-family: var(--font-mono);
+		font-size: 13px;
 		color: var(--accent);
-		font-weight: 700;
-		letter-spacing: -0.02em;
-		margin-left: 2px;
+		letter-spacing: 0.04em;
+		margin-left: 6px;
 	}
-	.stat > span {
+	.stat dt {
 		color: var(--muted);
 		font-size: 13.5px;
 		max-width: 22ch;

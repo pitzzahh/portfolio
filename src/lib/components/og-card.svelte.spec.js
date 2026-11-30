@@ -41,7 +41,7 @@ describe('OgCard.svelte', () => {
 		// Use the accessible name filter to disambiguate from other level-1 headings (the H1 with the title).
 		// toMatchTextContent (not toHaveTextContent) supports RegExp/partial matching.
 		await expect
-			.element(page.getByRole('heading', { name: /Contact/, level: 1 }))
-			.toMatchTextContent(/Contact/);
+			.element(page.getByRole('heading', { name: /Say hello/, level: 1 }))
+			.toMatchTextContent(/Say hello/);
 	});
 });

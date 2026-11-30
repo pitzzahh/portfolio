@@ -39,14 +39,17 @@ describe('exp-section.svelte', () => {
 		render(ExpSection);
 
 		// Sticky rail display line
-		await expect.element(page.getByText(/Four/)).toBeInTheDocument();
-		await expect.element(page.getByText(/roles\./)).toBeInTheDocument();
+		await expect
+			.element(page.getByRole('heading', { level: 2 }))
+			.toMatchTextContent(/One\s*stop so far\./);
+		await expect.element(page.getByText(/Logbook/)).toBeInTheDocument();
+		await expect.element(page.getByText(/Jan 2020 → Jun 2021/)).toBeInTheDocument();
 
 		// Role text should be rendered
 		await expect.element(page.getByText('Engineer')).toBeInTheDocument();
 
 		// Company name (the component links to the company when url is present)
-		await expect.element(page.getByText('TestCo')).toBeInTheDocument();
+		await expect.element(page.getByText(/TestCo/)).toBeInTheDocument();
 
 		// Skills are rendered as a middle-dot-separated mono line
 		await expect.element(page.getByText('JS · Svelte')).toBeInTheDocument();

@@ -14,8 +14,10 @@
 	<div class="container">
 		<div class="wordmark" aria-hidden="true">PJA<i>.</i></div>
 		<div class="row">
-			<span>© {year} {personalInfo.name} · Legazpi, Bicol</span>
-			<span class="meta"><a class="totop" href="#top" onclick={backToTop}>Back to top ↑</a></span>
+			<span>© {year} {personalInfo.name} · Made in Legazpi, Bicol</span>
+			<span class="label">
+				<a class="totop" href="#top" onclick={backToTop}>Back to base camp ↑</a>
+			</span>
 		</div>
 	</div>
 </footer>
@@ -30,17 +32,16 @@
 	}
 	.wordmark {
 		font-family: var(--font-display);
-		font-weight: 800;
-		font-size: clamp(120px, 34vw, 520px);
-		line-height: 0.75;
-		letter-spacing: -0.08em;
+		font-style: italic;
+		font-size: clamp(150px, 40vw, 620px);
+		line-height: 0.72;
+		letter-spacing: -0.05em;
 		color: transparent;
-		-webkit-text-stroke: 1px var(--border);
+		-webkit-text-stroke: 1px var(--line);
 		margin: 0 0 18px -0.05em;
 		user-select: none;
 	}
 	.wordmark i {
-		font-style: normal;
 		color: var(--accent);
 		-webkit-text-stroke: 0;
 	}
@@ -57,6 +58,6 @@
 		transition: color 0.15s ease;
 	}
 	.totop:hover {
-		color: var(--fg);
+		color: var(--accent);
 	}
 </style>

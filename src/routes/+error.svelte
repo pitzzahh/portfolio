@@ -14,32 +14,32 @@
 	const copy = $derived.by(() => {
 		if (status === 404)
 			return {
-				kicker: '404 · Not found',
-				title: 'Lost in transit.',
-				lead: 'That page is gone. It moved or never existed. Go home and start over.'
+				kicker: '404 · Off the map',
+				title: 'No trail here.',
+				lead: 'This path was never surveyed, or it washed out. Head back to base camp and pick another route.'
 			};
 		if (status === 403)
 			return {
-				kicker: '403 · Forbidden',
-				title: 'Off limits.',
-				lead: "You can't open this route. If that seems wrong, go back and try another link."
+				kicker: '403 · Restricted area',
+				title: 'Fenced off.',
+				lead: 'This route is closed to visitors. If you think it should be open, turn back and try another way in.'
 			};
 		if (status === 429)
 			return {
 				kicker: '429 · Too many requests',
-				title: 'Slow down a touch.',
-				lead: 'Rate limiting kicked in. Wait a moment, then retry. The site is not going anywhere.'
+				title: 'Catch your breath.',
+				lead: 'You climbed a little too fast for the rate limiter. Give it a few seconds, then try again.'
 			};
 		if (status >= 500)
 			return {
-				kicker: `${status} · Server hiccup`,
-				title: 'Something broke.',
-				lead: 'My code broke here. Reload the page. If it still fails, ping me and I will fix it.'
+				kicker: `${status} · Rockslide`,
+				title: 'Something gave way.',
+				lead: 'That one is on me. Reload the page, and if it still will not hold, drop me a line so I can fix it.'
 			};
 		return {
-			kicker: `${status} · Something went sideways`,
+			kicker: `${status} · Wrong turn`,
 			title: 'Unexpected detour.',
-			lead: 'This route threw an error instead of a page. Head home and pick up where you left off.'
+			lead: 'This route returned an error instead of a page. Head back to base and carry on from there.'
 		};
 	});
 
@@ -61,11 +61,11 @@
 	<meta
 		name="description"
 		content={is404
-			? 'That page does not exist. Go to the homepage or browse selected work.'
-			: `Something failed (${status}). Go to the homepage.`}
+			? 'Nothing is mapped at this address. Head back to the homepage.'
+			: `This route failed (${status}). Head back to the homepage.`}
 	/>
 	<meta name="robots" content="noindex, nofollow" />
-	<meta name="theme-color" content="#100e0c" />
+	<meta name="theme-color" content="#051212" />
 </svelte:head>
 
 <section class="section err" aria-labelledby="err-title">
@@ -74,7 +74,7 @@
 		<p class="pill" use:reveal><span class="dot"></span>{copy.kicker}</p>
 
 		<h1 id="err-title">
-			<span class="mask"><span class="code num">{status}</span></span>
+			<span class="mask"><span class="code">{status}</span></span>
 			<span class="mask"><span class="thin">{copy.title}</span></span>
 		</h1>
 
@@ -88,47 +88,47 @@
 						href={resolve('/')}
 						data-sveltekit-preload-data="hover"
 					>
-						Back to home
+						Back to base camp
 					</a>
 					{#if status >= 500}
-						<button class="btn btn-secondary" type="button" onclick={retry}>Reload page</button>
+						<button class="btn btn-secondary" type="button" onclick={retry}>Try again</button>
 					{:else}
-						<button class="btn btn-secondary" type="button" onclick={goBack}>Go back</button>
+						<button class="btn btn-secondary" type="button" onclick={goBack}>Retrace steps</button>
 					{/if}
 				</div>
 
 				<dl class="detail" use:reveal={200} aria-label="Error details">
 					<div>
-						<dt class="meta">PATH</dt>
-						<dd class="meta num path">{path}</dd>
+						<dt class="label">Path</dt>
+						<dd class="label num path">{path}</dd>
 					</div>
 					<div>
-						<dt class="meta">STATUS</dt>
-						<dd class="meta num">{status}</dd>
+						<dt class="label">Status</dt>
+						<dd class="label num">{status}</dd>
 					</div>
 					{#if rawMessage && rawMessage.toLowerCase() !== 'not found'}
 						<div>
-							<dt class="meta">DETAIL</dt>
-							<dd class="meta">{rawMessage}</dd>
+							<dt class="label">Detail</dt>
+							<dd class="label">{rawMessage}</dd>
 						</div>
 					{/if}
 				</dl>
 			</div>
 
-			<nav class="shortcuts" use:reveal={240} aria-label="Where to next">
-				<p class="meta">WHERE TO NEXT</p>
+			<nav class="shortcuts" use:reveal={240} aria-label="Other routes">
+				<p class="label">Other routes</p>
 				<ul>
 					<li>
-						<a href={resolve('/#work')}>Selected work <span aria-hidden="true">→</span></a>
+						<a href={resolve('/#work')}>Ground covered <span aria-hidden="true">→</span></a>
 					</li>
 					<li>
-						<a href={resolve('/#stack')}>Stack <span aria-hidden="true">→</span></a>
+						<a href={resolve('/#stack')}>Strata <span aria-hidden="true">→</span></a>
 					</li>
 					<li>
-						<a href={resolve('/#about')}>About <span aria-hidden="true">→</span></a>
+						<a href={resolve('/#about')}>Bearings <span aria-hidden="true">→</span></a>
 					</li>
 					<li>
-						<a href={resolve('/#contact')}>Contact <span aria-hidden="true">→</span></a>
+						<a href={resolve('/#contact')}>Say hello <span aria-hidden="true">→</span></a>
 					</li>
 				</ul>
 			</nav>
@@ -150,8 +150,8 @@
 		right: -0.06em;
 		top: 3.5rem;
 		font-family: var(--font-display);
-		font-weight: 700;
-		font-size: clamp(160px, 28vw, 420px);
+		font-style: italic;
+		font-size: clamp(160px, 30vw, 460px);
 		line-height: 1;
 		letter-spacing: -0.04em;
 		color: transparent;
@@ -185,19 +185,17 @@
 	}
 	.err h1 {
 		font-size: var(--fs-h1);
-		line-height: 1.04;
-		letter-spacing: -0.022em;
+		line-height: 0.95;
+		letter-spacing: -0.03em;
 		margin: 22px 0 18px;
-		font-weight: 700;
 	}
 	.err h1 .code {
 		font-variant-numeric: tabular-nums;
 	}
 	.err h1 .thin {
-		color: var(--muted);
-		font-weight: 400;
+		color: var(--accent);
 		font-style: italic;
-		font-size: clamp(34px, 6vw, 72px);
+		font-size: clamp(44px, 7vw, 96px);
 		letter-spacing: -0.02em;
 	}
 	.err-sub {
@@ -223,6 +221,7 @@
 		gap: 0;
 		border: 1px solid var(--border);
 		border-radius: var(--radius-lg);
+		corner-shape: squircle;
 		background: var(--surface);
 		max-width: 560px;
 		overflow: hidden;
@@ -243,6 +242,8 @@
 	}
 	.detail dd {
 		margin: 0;
+		text-transform: none;
+		letter-spacing: 0.02em;
 		text-align: right;
 		overflow-wrap: anywhere;
 	}
@@ -281,9 +282,8 @@
 		gap: 12px;
 		padding: 13px 2px;
 		font-family: var(--font-display);
-		font-size: 19px;
-		font-weight: 600;
-		letter-spacing: -0.015em;
+		font-size: 26px;
+		letter-spacing: -0.01em;
 	}
 	.shortcuts a span {
 		color: var(--muted);

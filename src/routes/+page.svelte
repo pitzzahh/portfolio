@@ -7,6 +7,8 @@
 	import ContactSection from '#lib/components/contact-section.svelte';
 	import Footer from '#lib/components/footer.svelte';
 	import site from '#lib/site.js';
+
+	let { data } = $props();
 </script>
 
 <svelte:head>
@@ -14,7 +16,7 @@
 	<meta property="og:locale" content={site.locale} />
 	<meta name="description" content={site.description} />
 	<link rel="canonical" href="{site.url}/" />
-	<meta name="theme-color" content="#100e0c" />
+	<meta name="theme-color" content="#051212" />
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content={site.title} />
 	<meta property="og:locale" content={site.locale} />
@@ -34,9 +36,9 @@
 </svelte:head>
 
 <HeroSection />
-<ProjectSection />
+<ProjectSection repos={data.repos} />
 <StackSection />
 <ExperienceSection />
-<AboutSection />
+<AboutSection repoCount={data.repoCount} />
 <ContactSection />
 <Footer />

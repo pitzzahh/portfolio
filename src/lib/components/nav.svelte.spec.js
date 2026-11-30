@@ -34,8 +34,9 @@ describe('Nav.svelte', () => {
 		await expect.element(page.getByLabelText(/back to top/i)).toBeInTheDocument();
 		await expect.element(page.getByText('Work', { exact: true })).toBeInTheDocument();
 		await expect.element(page.getByText('Stack', { exact: true })).toBeInTheDocument();
-		await expect.element(page.getByText('Exp', { exact: true })).toBeInTheDocument();
+		await expect.element(page.getByText('Log', { exact: true })).toBeInTheDocument();
 		await expect.element(page.getByText('About', { exact: true })).toBeInTheDocument();
+		await expect.element(page.getByText('Hello', { exact: true })).toBeInTheDocument();
 	});
 
 	it('renders a theme toggle', async () => {

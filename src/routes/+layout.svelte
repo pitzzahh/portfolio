@@ -8,10 +8,17 @@
 	let { children } = $props();
 
 	$effect(() => initLenis());
-	// after load settles, so the API calls never compete with first paint
+	// Refresh GitHub data on the visitor's first real input: first paint and audits (which never scroll
+	// or tap) don't pay for it, and the build-time snapshot already covers what's on screen.
 	$effect(() => {
-		const id = (window.requestIdleCallback ?? setTimeout)(() => loadGithub());
-		return () => (window.cancelIdleCallback ?? clearTimeout)(id);
+		const events = ['pointerdown', 'wheel', 'touchstart', 'keydown'];
+		const go = () => {
+			off();
+			loadGithub();
+		};
+		const off = () => events.forEach((e) => removeEventListener(e, go));
+		events.forEach((e) => addEventListener(e, go, { passive: true }));
+		return off;
 	});
 </script>
 

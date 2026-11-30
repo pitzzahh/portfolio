@@ -17,10 +17,10 @@ describe('Hero section', () => {
 		render(Hero);
 
 		await expect.element(page.getByRole('heading', { level: 1 })).toMatchTextContent(/Test Name/);
-		await expect.element(page.getByText(/Full-stack developer\./)).toBeInTheDocument();
-		await expect.element(page.getByText(/Available for work/)).toBeInTheDocument();
+		await expect.element(page.getByText(/From schema/)).toBeInTheDocument();
+		await expect.element(page.getByText(/Open to new work/)).toBeInTheDocument();
 		await expect
-			.element(page.getByRole('link', { name: 'Start a project' }))
+			.element(page.getByRole('link', { name: 'Plan a project' }))
 			.toHaveAttribute('href', '#contact');
 		await expect
 			.element(page.getByRole('link', { name: /GitHub/ }))
